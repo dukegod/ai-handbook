@@ -64,6 +64,7 @@ jobs:
             -not -path "*/scripts/.lychee-out/*" \
             -not -path "*/public/*" \
             -not -path "*/assets/*" \
+            -not -path "*/.research/*" \
             > .lychee-files.txt
           echo "扫描 $(wc -l < .lychee-files.txt) 个 .md 文件"
 

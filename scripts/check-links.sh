@@ -32,6 +32,7 @@ find . \
     -not -path "./scripts/.lychee-out/*" \
     -not -path "./public/*" \
     -not -path "./assets/*" \
+    -not -path "./.research/*" \
     > "$MD_FILELIST"
 
 MD_COUNT=$(wc -l < "$MD_FILELIST" | tr -d ' ')

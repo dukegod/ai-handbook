@@ -79,7 +79,7 @@ def heading_title(raw: str) -> str:
 # --------------------------------------------------------------------------
 # 收集每页的标题 slug
 # --------------------------------------------------------------------------
-SKIP_DIRS = {"node_modules", ".vitepress", ".obsidian", "dist", ".git"}
+SKIP_DIRS = {"node_modules", ".vitepress", ".obsidian", "dist", ".git", ".research"}
 SKIP_FILES = {"AGENTS.md", "CLAUDE.md", "README.md"}
 
 

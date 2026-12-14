@@ -99,6 +99,17 @@ exclude = [
     # www.cnii.com.cn 服务端未下发完整中间证书链，
     # runner 与本机 curl 均报 "unable to get local issuer certificate"（站点自身问题）
     "^https?://(www\\.)?cnii\\.com\\.cn",
+    # 周报快照里的仓库随后被下架 / 删除 / 以法律原因屏蔽（451）——
+    # 链接在周报发布时有效，属于历史记录本身，不适合做可达性校验。
+    # 三个都是 GTA 逆向类项目，DMCA / 司法封锁高发。
+    "^https?://github\\.com/Marvisak/VIctory$",
+    "^https?://github\\.com/trustno1-coder/VIctory-NVIDIA$",
+    "^https?://github\\.com/xcl-dev/xcl$",
+    "^https?://github\\.com/ItsNotRexed/Leonida$",
+    # chattergo.ai 对非浏览器请求返回 429（文章本身存在）
+    "^https?://(www\\.)?chattergo\\.ai",
+    # www.thirdbrain.tech 站点当前不可达（503 / 连接超时），页面本身存在
+    "^https?://(www\\.)?thirdbrain\\.tech",
 ]
 
 # 缓存（加速重复运行）
