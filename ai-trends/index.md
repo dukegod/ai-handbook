@@ -22,7 +22,7 @@ lastUpdated: 2026-12-14
 **厂商档案** — Anthropic / OpenAI / Moenshot / 智谱 / 通义千问的长期档案，各含「最新动态」章节
 **技术速递** — 重要论文解读、开源项目推荐
 **GitHub AI 动向** — [每周榜单与仓库深读](./github-weekly/)，跟踪 AI Agent、开发工具、模型与工程基础设施
-**行业观察** — 行业趋势分析、投融资动态，以及两份深度调研：[模型路由](./industry/model-routing)与 [A2A 协议](./industry/a2a-protocol)
+**行业观察** — 行业趋势分析、投融资动态，以及两份深度调研：[模型路由](./industry/model-routing)（含编排层 / 语义路由 / 网关层 / 落地路径四个子主题）与 [A2A 协议](./industry/a2a-protocol)
 
 > 产品动态不再单独成章，改为**在各厂商档案内维护「最新动态（YYYY-MM）」章节**——动态跟着产品走，读完档案就知道这家最近变了什么。
 

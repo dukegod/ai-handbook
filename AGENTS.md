@@ -140,16 +140,17 @@ contributing/       写作规范五件套（本文重要参考）
 
 任何一次结构调整必须**同步改** [.vitepress/config.ts](./.vitepress/config.ts) 里对应的 `sidebar` 数组，否则新页面显示不出来。
 
-## `.research/` 调研工作区（不参与站点构建）
+## 调研原始素材不入库
 
-`.research/` 放调研原始素材（原始笔记、可视化报告、README 索引）。**它不是站点内容**：
+调研过程中产出的原始素材（工具输出转储、带拼接错乱 URL 的中间笔记、可视化报告的 HTML 副本）**不要提交进仓库**：
 
-- VitePress 忽略 dot 目录，`.research/` 下的页面**不会进站点构建**
-- 死链检查**主动排除**它：本地 `scripts/check-links.sh` 与 CI `.github/workflows/lychee.yml` 的 `find` 都有 `-not -path "*/.research/*"`；`scripts/check-anchors.py` 的 `SKIP_DIRS` 也含 `.research`
-- **改 lychee 文件清单逻辑时三处要一起改**：两个 `find` + `check-anchors.py` 的 `SKIP_DIRS`
-- 调研原始工具输出里常含拼接错乱的 URL、GitHub API 链接和 403 限流噪音，不排除会污染 CI
+- 它们常含拼接错乱的 URL、GitHub API 链接与 403/429 限流噪音，会污染死链检查
+- 也常含本机绝对路径与真实用户名——这是公开仓库
+- 死链检查脚本已预留 `.research/` 排除（`scripts/check-links.sh` 与 CI `lychee.yml` 的 `find`、以及 `check-anchors.py` 的 `SKIP_DIRS`），但**不要依赖它来兜底**
 
-调研完成后，**结论要落成 `ai-trends/industry/` 下的正式文章**（带 frontmatter + 进 sidebar），`.research/` 只留原始素材。
+**调研结论直接落成 `ai-trends/industry/` 下的正式文章**（带 frontmatter + 进 sidebar）。原始素材留在本地不入库；确实需要长期归档时，先手工清理掉 URL 噪音与本机路径。
+
+**改 lychee 文件清单逻辑时三处要一起改**：`scripts/check-links.sh` 的 `find`、CI `.github/workflows/lychee.yml` 的 `find`、`scripts/check-anchors.py` 的 `SKIP_DIRS`。
 
 ## 写作规范（红线摘要）
 

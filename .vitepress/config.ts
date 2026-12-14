@@ -480,6 +480,17 @@ export default withMermaid(defineConfig({
             { text: '行业趋势', link: '/ai-trends/industry/trends' },
             { text: '投融资动态', link: '/ai-trends/industry/funding' },
             { text: '模型路由行业深度调研', link: '/ai-trends/industry/model-routing' },
+            {
+              text: '模型路由 · 子主题',
+              link: '/ai-trends/industry/model-routing/orchestration',
+              collapsed: false,
+              items: [
+                { text: '编排层：Top 5 深潜', link: '/ai-trends/industry/model-routing/orchestration' },
+                { text: '语义路由与 provider 切换', link: '/ai-trends/industry/model-routing/routing' },
+                { text: '网关层与供应链', link: '/ai-trends/industry/model-routing/gateways' },
+                { text: '选型与落地路径', link: '/ai-trends/industry/model-routing/adoption' },
+              ],
+            },
             { text: 'A2A 协议行业深度调研', link: '/ai-trends/industry/a2a-protocol' },
           ],
         },
