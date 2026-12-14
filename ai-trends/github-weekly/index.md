@@ -4,7 +4,7 @@ description: 每周一自动生成的 GitHub 榜单周报——本周热榜、�
 audience: intermediate
 difficulty: 🟡
 status: published
-lastUpdated: 2026-11-16
+lastUpdated: 2026-12-14
 ---
 
 # GitHub AI 动向
@@ -31,7 +31,7 @@ lastUpdated: 2026-11-16
 ```
 ai-trends/github-weekly/
 ├── index.md          ← 你在这里，按周倒序索引
-└── 2026-W47/
+└── 2026-W51/
     ├── index.md      ← 本周榜单全表 + 本周判断
     ├── <repo>.md     ← 重点仓库深读（10 篇）
     └── ...
@@ -41,6 +41,10 @@ ai-trends/github-weekly/
 
 | 周次 | 数据窗口 | 主题 |
 | --- | --- | --- |
+| [2026-W51](./2026-W51/index.md) | 2026-12-08 ~ 2026-12-14 | Microsoft 亲自下场砍 harness，周榜与月榜零交集，Agent 凭证边界被重画 |
+| [2026-W50](./2026-W50/index.md) | 2026-12-01 ~ 2026-12-07 | 周榜涨星翻倍但 13/15 是新面孔，Anthropic 把形式化证明送上榜首 |
+| [2026-W49](./2026-W49/index.md) | 2026-11-24 ~ 2026-11-30 | 周榜热度回落 37%，接棒的是本地化 Agent 与独立运行时，「免费模型」露出灰产形态 |
+| [2026-W48](./2026-W48/index.md) | 2026-11-17 ~ 2026-11-23 | AG-UI 1.0 冻结规范，阿里把「不能错的环节」交还工程代码，工具接入拼能力探测三件套 |
 | [2026-W47](./2026-W47/index.md) | 2026-11-10 ~ 2026-11-16 | Meta 开源 Agent 设计系统，Google 补上无前情评审层，跨行业权威开始用 Skill 承载方法论 |
 | [2026-W46](./2026-W46/index.md) | 2026-11-03 ~ 2026-11-09 | NVIDIA 下场做语义层，Agent 从「单技能」转向「多 Agent 团队」 |
 | [2026-W45](./2026-W45/index.md) | 2026-10-26 ~ 2026-11-02 | Skill 生态吞掉周榜 13/16，JetBrains 亲自下场做 harness，DeepSeek 开源 Agent 授权模型 |
@@ -58,7 +62,7 @@ ai-trends/github-weekly/
 
 ## 下一步
 
-- 先读 [2026-W47 本期周报](./2026-W47/index.md)，再按需进深读
+- 先读 [2026-W51 本期周报](./2026-W51/index.md)，再按需进深读
 - 想追 A2A 协议本身 → 看 [A2A 协议行业深度调研](../industry/a2a-protocol.md)
 
 ## 如果你想
