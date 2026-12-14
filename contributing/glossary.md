@@ -4,9 +4,9 @@ description: AI Handbook 中英双语术语锁定表；每篇文档的术语必�
 audience: beginner
 difficulty: 🟢
 status: published
-lastUpdated: 2026-11-13
+lastUpdated: 2026-12-14
 verifiedWith:
-  scope: '2026-11-13 重核模型条目（当前四型号 + 上一代 + alias 与快照的区别），来源为 Anthropic 官方 Models overview / Model deprecations / Model configuration；其余条目沿用原记录'
+  scope: '2026-12-14 新增「AI 基础设施与路由」段（AI 网关 / 模型路由 / 聚合路由 / 语义路由 / Harness / Agent 编排 / Prefix Cache / KV Cache 卸载），来源为 GitHub REST API 实测与官方文档；模型条目沿用 2026-11-13 重核记录，其余条目沿用原记录'
   sources:
     - name: InstructGPT
       url: https://arxiv.org/abs/2203.02155
@@ -102,6 +102,21 @@ verifiedWith:
 
 按 [应用主线](/getting-started/#理解-ai-应用) 阅读。Claude Code 用法见 [上下文](/claude-code/basics/context-window)、[记忆](/claude-code/advanced/memory) 与 [工作流](/claude-code/subagents-and-workflows/workflow-orchestration)。
 
+## AI 基础设施与路由
+
+| 首选写法 | 定义 | 边界 |
+| --- | --- | --- |
+| **AI 网关（AI Gateway）** | 位于应用与模型供应商之间的统一接入层；负责鉴权、限流、计费、可观测与故障转移 | 不负责判断该用哪个模型 |
+| **模型路由（Model Routing）** | 按请求特征决定交给哪个模型处理的决策层 | 口语里常与「AI 网关」混用，两者不是一回事 |
+| **聚合路由（Aggregation Routing）** | 同一个模型在多个供应商之间挑选 | 只换供应商，不换模型 |
+| **语义路由（Semantic Routing）** | 按请求的意图或难度决定用哪个模型 | 本质是「用模型选模型」，判定难度远高于挑供应商 |
+| **Harness（编码智能体外壳）** | 承载编码 Agent 的 CLI 或 IDE 产品，如 Claude Code、Codex | 指工具，不指模型 |
+| **Agent 编排（Agent Orchestration）** | 把多个 Agent 按既定拓扑协同执行 | 分工与交接规则由编排层定义，不在请求路径上 |
+| **Prefix Cache（前缀缓存）** | 复用相同前缀的 KV cache，降低重复 prefill 成本 | 按模型隔离，中途切模型会使其失效 |
+| **KV Cache 卸载（KV Cache Offloading）** | 把 KV cache 从 GPU 显存移到 CPU、磁盘或远端存储 | 是存储层，不是路由器 |
+
+配套阅读：[模型路由行业深度调研](/ai-trends/industry/model-routing)。
+
 ## Claude 与 Anthropic 家族
 
 | 首选写法 | 说明 | 边界 |
@@ -187,6 +202,7 @@ verifiedWith:
 - ❌ `cluade` → ✅ `claude`
 - ❌ `Opus4.8` → ✅ `Opus 4.8`
 - ❌ 中英不加空格：`使用ClaudeCode完成` → ✅ `使用 Claude Code 完成`
+- ❌ `LLM 路由` 与 `AI 网关` 当同一件事 → ✅ 前者决定「用哪个模型」，后者管「怎么接入与治理」
 
 ## 参考
 

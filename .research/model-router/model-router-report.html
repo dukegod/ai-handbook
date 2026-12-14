@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>模型路由行业调研｜六层地图、软件横评与落地结论（2026-11）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --line:#e9e3d6; --line-soft:#f1ece1;
+  --ink:#14171e; --ink-2:#3a4256; --muted:#7c7a72;
+  --primary:#2f6f5e; --primary-soft:rgba(47,111,94,.08);
+  --amber:#c97b3f; --amber-soft:rgba(201,123,63,.09);
+  --rose:#b06367; --rose-soft:rgba(176,99,103,.09);
+  --sans:'Outfit',-apple-system,sans-serif; --serif:'DM Serif Display',Georgia,serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;font-weight:400}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(760px 420px at 12% -4%, rgba(47,111,94,.055), transparent 62%),
+             radial-gradient(680px 380px at 92% 6%, rgba(201,123,63,.05), transparent 60%);}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 28px 96px}
+
+/* ---------- header ---------- */
+header.top{padding:60px 0 34px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:18px}
+.eyebrow svg{width:14px;height:14px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.4vw,46px);line-height:1.18;letter-spacing:-.01em;margin:0 0 16px;max-width:19em}
+h1 em{font-style:italic;color:var(--primary)}
+.standfirst{font-size:17px;line-height:1.62;color:var(--ink-2);max-width:46em;margin:0 0 22px}
+.metaline{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+.metaline span{display:inline-flex;align-items:center;gap:6px}
+
+/* ---------- verdict ---------- */
+.verdict{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin:34px 0 0;box-shadow:0 4px 16px -2px rgba(0,0,0,.05)}
+.verdict h2{font-family:var(--serif);font-weight:400;font-size:21px;margin:0 0 14px;display:flex;align-items:center;gap:9px}
+.verdict h2 svg{width:19px;height:19px;color:var(--primary)}
+.verdict ol{margin:0;padding-left:1.25em}
+.verdict li{margin-bottom:11px;color:var(--ink-2)}
+.verdict li:last-child{margin-bottom:0}
+.verdict strong{color:var(--ink);font-weight:600}
+
+/* ---------- sections ---------- */
+section{margin-top:52px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.sec-head .num{font-family:var(--mono);font-size:12px;color:var(--primary);background:var(--primary-soft);padding:3px 8px;border-radius:6px;font-weight:500}
+h2.sec{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.25;letter-spacing:-.005em;margin:0}
+.sec-lede{color:var(--ink-2);font-size:15px;max-width:50em;margin:10px 0 22px}
+h3{font-size:16px;font-weight:600;margin:30px 0 12px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+h3 svg{width:16px;height:16px;color:var(--primary);flex:none}
+p{margin:0 0 12px;color:var(--ink-2)}
+strong{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:.88em;background:var(--line-soft);padding:1.5px 5px;border-radius:4px;color:var(--ink)}
+a{color:var(--primary);text-decoration:none;border-bottom:1px solid rgba(47,111,94,.3)}
+a:hover{border-bottom-color:var(--primary)}
+
+/* ---------- stat row ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px}
+.stat .v{font-family:var(--mono);font-size:24px;line-height:1.15;color:var(--ink);letter-spacing:-.02em}
+.stat .v.up{color:var(--primary)} .stat .v.down{color:var(--rose)}
+.stat .k{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.45}
+.stat .src{display:block;margin-top:8px}
+
+/* ---------- chips ---------- */
+.chip{display:inline-block;font-size:11px;padding:2px 7px;border-radius:5px;font-weight:500;white-space:nowrap;vertical-align:1px}
+.c-ok{background:var(--primary-soft);color:var(--primary)}
+.c-vendor{background:var(--amber-soft);color:var(--amber)}
+.c-one{background:var(--rose-soft);color:var(--rose)}
+.c-gap{background:rgba(124,122,114,.12);color:var(--muted)}
+.src{font-family:var(--mono);font-size:10.5px;color:var(--muted);vertical-align:super;margin-left:2px;text-decoration:none;border:none}
+
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid2,.grid3,.stats{grid-template-columns:1fr}}
+
+/* ---------- table ---------- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600;background:#fbf9f5}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fcfbf8}
+td.num,.mono{font-family:var(--mono);font-size:12.5px}
+.tbl-note{font-size:12.5px;color:var(--muted);margin:-6px 0 18px}
+
+/* ---------- layer map svg ---------- */
+.layer-map{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
+.lm-zone{border-radius:12px;padding:14px 16px 6px;margin-bottom:14px;border:1px dashed var(--line)}
+.lm-zone.off{background:#fbfaf7}
+.lm-zone.on{background:linear-gradient(180deg,var(--primary-soft),rgba(47,111,94,.02))}
+.lm-zone-hd{font-size:12.5px;color:var(--ink-2);font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lm-tag{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:999px;background:#efe9dd;color:var(--muted);font-weight:500}
+.lm-tag.on{background:var(--primary);color:#fff}
+.lm-band{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px dashed var(--line)}
+.lm-band:last-of-type{border-bottom:none}
+.lm-lbl{font-size:12px;font-family:var(--mono);color:var(--muted);letter-spacing:.04em}
+.lm-lbl b{display:block;font-family:var(--sans);font-size:13.5px;color:var(--ink);letter-spacing:0;margin-bottom:2px;font-weight:600}
+.lm-items{display:flex;flex-wrap:wrap;gap:7px}
+.lm-item{font-size:12.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
+.lm-item.hi{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:500}
+.lm-item.hi2{background:var(--primary-soft);border-color:rgba(47,111,94,.35);color:var(--primary);font-weight:500}
+.lm-item.dead{text-decoration:line-through;color:var(--muted);background:#f6f4ef}
+.lm-item.span{border-style:dashed;border-color:rgba(47,111,94,.45);color:var(--primary);background:rgba(47,111,94,.05)}
+.lm-note{font-size:12.5px;color:var(--muted);line-height:1.55;padding:10px 0 8px;border-top:1px dashed var(--line);margin-top:2px}
+.lm-note b{color:var(--ink-2)}
+.lm-arrow{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.lm-arrow b{color:var(--ink)}
+
+/* ---------- timeline ---------- */
+.tl{list-style:none;padding:0;margin:18px 0 6px;position:relative}
+.tl::before{content:"";position:absolute;left:78px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl li{position:relative;padding:0 0 18px 100px;min-height:40px}
+.tl li:last-child{padding-bottom:0}
+.tl .when{position:absolute;left:0;top:1px;width:68px;text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.5}
+.tl li::before{content:"";position:absolute;left:73px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--primary)}
+.tl li.hot::before{border-color:var(--rose)}
+.tl li.warm::before{border-color:var(--amber)}
+.tl .what{font-weight:600;font-size:14px;color:var(--ink);margin-bottom:3px}
+.tl .detail{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+@media(max-width:640px){.tl::before{left:4px}.tl li{padding-left:26px}.tl .when{position:static;width:auto;text-align:left;margin-bottom:4px;display:block}.tl li::before{left:-2px;top:6px}}
+
+/* ---------- bench bars ---------- */
+.bench-set{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.bench{display:grid;grid-template-columns:150px 1fr 78px;gap:12px;align-items:center;padding:7px 0}
+.bench-label{font-size:13px;color:var(--ink-2)}
+.bench-track{height:16px;background:var(--line-soft);border-radius:6px;overflow:hidden}
+.bench-fill{height:100%;border-radius:6px;background:var(--primary)}
+.bench-fill.mid{background:#5a8f7f}
+.bench-fill.base{background:var(--muted)}
+.bench-fill.hi{background:var(--rose)}
+.bench-val{font-family:var(--mono);font-size:13px;text-align:right;color:var(--ink)}
+.bench-axis{font-size:12px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+@media(max-width:640px){.bench{grid-template-columns:104px 1fr 64px;gap:9px}.bench-label{font-size:12px}}
+
+/* ---------- quote / evidence ---------- */
+.evidence{border-left:none;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}
+.evidence.neg{background:var(--rose-soft);border-color:rgba(176,99,103,.24)}
+.evidence.pos{background:var(--primary-soft);border-color:rgba(47,111,94,.24)}
+.evidence h4{margin:0 0 8px;font-size:14.5px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.evidence h4 svg{width:16px;height:16px;flex:none}
+.evidence.neg h4 svg{color:var(--rose)} .evidence.pos h4 svg{color:var(--primary)}
+.evidence p{margin:0;font-size:13.5px;line-height:1.6;color:var(--ink-2)}
+.evidence p+p{margin-top:8px}
+.evidence cite{display:block;margin-top:10px;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* ---------- flow ---------- */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.flow-step{display:grid;grid-template-columns:26px 1fr;gap:12px;padding:9px 0;position:relative}
+.flow-step:not(:last-child)::after{content:"";position:absolute;left:12px;top:34px;bottom:-2px;width:2px;background:var(--line)}
+.flow-dot{width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500;position:relative;z-index:1}
+.flow-body b{font-size:14px;display:block;margin-bottom:2px}
+.flow-body span{font-size:13.5px;color:var(--ink-2);line-height:1.55;display:block}
+
+/* ---------- tree ---------- */
+.tree{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.tree ul{list-style:none;margin:0;padding-left:0}
+.tree ul ul{margin-left:16px;padding-left:16px;border-left:1px dashed var(--line);margin-top:5px}
+.tree li{margin:5px 0}
+.tree .q{font-weight:600;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:7px}
+.tree .q svg{width:15px;height:15px;color:var(--primary);flex:none}
+.tree .a{font-size:13.5px;color:var(--ink-2);margin:3px 0 0 22px;line-height:1.55}
+.tree .a b{color:var(--ink)}
+
+/* ---------- checklist ---------- */
+.steps{counter-reset:s;list-style:none;padding:0;margin:16px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 40px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:7px;background:var(--ink);color:#fff;font-family:var(--mono);font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:500}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:12px;top:27px;bottom:2px;width:1px;background:var(--line)}
+.steps b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.steps span{font-size:13.5px;color:var(--ink-2);line-height:1.55;display:block}
+
+/* ---------- ladder ---------- */
+.ladder{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0}
+.lad-row{display:grid;grid-template-columns:46px 1fr 190px;gap:14px;align-items:start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.lad-row:last-child{border-bottom:none}
+.lad-lv{font-family:var(--mono);font-size:12px;font-weight:500;color:#fff;background:var(--muted);border-radius:7px;padding:4px 0;text-align:center}
+.lad-row.l5 .lad-lv,.lad-row.l4 .lad-lv{background:var(--rose)}
+.lad-row.l3 .lad-lv{background:var(--amber)}
+.lad-row.l2 .lad-lv,.lad-row.l1 .lad-lv{background:#5a8f7f}
+.lad-row.l0 .lad-lv{background:#9aa39f}
+.lad-cap b{display:block;font-size:14px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.lad-cap span{font-size:13px;color:var(--ink-2);line-height:1.5;display:block}
+.lad-who{font-size:12.5px;color:var(--ink-2);line-height:1.5}
+.lad-who strong{color:var(--ink)}
+.lad-who .none{color:var(--rose);font-weight:600}
+@media(max-width:760px){.lad-row{grid-template-columns:46px 1fr;gap:11px}.lad-who{grid-column:2}}
+
+/* ---------- sources ---------- */
+.srcs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 20px 18px;margin-top:20px}
+.srcs ol{font-size:13px;color:var(--ink-2);line-height:1.6;padding-left:1.3em;margin:14px 0 0}
+.srcs li{margin-bottom:7px}
+.srcs b{color:var(--ink)}
+footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.65}
+@media(max-width:640px){.wrap{padding:0 18px 64px}.verdict{padding:19px}.lm-band{grid-template-columns:1fr;gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    行业调研 · AI 基础设施 · 2026-11-27
+  </div>
+  <h1>「模型路由」是一堆被混用的名字。<em>你举的三个例子，只是其中一层。</em></h1>
+  <p class="standfirst">
+    orca.dev、t3.codes、multica.ai 解决的是「人怎么同时指挥多个 coding agent」——这是<strong>编排层</strong>，而且它<strong>根本不在请求路径上</strong>。
+    而行业里被叫作「model router / LLM router」的东西，实际横跨编排、语义、接入、服务、实例、记忆六层，
+    其中真正做「按请求自动选模型」的那一层正在退潮；真正赚钱的是另外几层。
+  </p>
+  <div class="metaline">
+    <span>核验日期 2026-11-27</span>
+    <span>一手源 <b>45</b> 项</span>
+    <span>GitHub API 实测 <b>7</b> 个仓库</span>
+    <span>置信度已逐条标注</span>
+  </div>
+</header>
+
+<div class="verdict">
+  <h2>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
+    结论先行
+  </h2>
+  <ol>
+    <li><strong>你的直觉是对的，但层次要分清。</strong>「不同任务用不同模型」在 2026 年已是行业标配（Cursor 的 Router 是 Teams/Enterprise 默认功能），而不是需要论证的观念。而你举的三个产品属于<strong>编排层</strong>——它在请求路径之外，由人做决定。</li>
+    <li><strong>请求级自动路由（语义路由）这条独立赛道在退潮。</strong>Manifest 上线 3 个月后废弃、9 月 1 日彻底关停；Martian 已转型为可解释性研究实验室、首页无任何路由入口；Unify 路由退场；开源旗舰 RouteLLM 最后一次提交停在 2024-08-10（近两年未更新）；Not Diamond 从「通用模型路由」转向 coding agent 专用。<span class="chip c-ok">已确认</span></li>
+    <li><strong>真正在扩张的是「聚合 + 治理 + 控制面」。</strong>Stripe 于 2026-08-19 宣布收购 OpenRouter（10-11 交割）；Palo Alto Networks 于 2026-05-29 完成收购 Portkey。路由算法本身在变成免费开源组件，收钱的是分发、计费、治理与信任。<span class="chip c-ok">已确认</span></li>
+    <li><strong>独立评测给出的结论，比厂商口径低一个量级。</strong>LLMRouterBench 实测：RouteLLM 相对最佳单模型仅 <strong>+11.4%</strong> 成本节省，GraphRouter <strong>反而更贵</strong>；RouterArena 测遍 27 个 router，发现<strong>没有任何一个在所有指标上排第一</strong>，且所有 router 共享「对冲贵模型」的失效模式；另一项受控评测发现 <strong>4 个被测 router 里有 3 个实质上就是固定 tier</strong>。<span class="chip c-ok">已确认</span></li>
+    <li><strong>动态分类器不是不能做，是有前置条件。</strong>Cursor 用 60 万+ 真实线上请求训练、以用户满意度为 reward、并且<strong>把模型切换导致的缓存失效成本计入了节省数字</strong>。这三个前提缺一个，节省率就不可信。<span class="chip c-vendor">厂商自报</span></li>
+    <li><strong>多 agent 编排的成本代价是真实的。</strong>Anthropic 官方：agent 比对话耗约 4× token，多 agent 比对话耗约 15× token；且明确指出<strong>「大多数编码任务可并行的部分比研究任务少得多，LLM agent 目前还不擅长实时协调与委派」</strong>。学术界进一步量化：多 agent 相对单 agent 的平均增益是 <strong>−0.3%</strong>，单 agent 成功率超过 45% 时多 agent 反而更差。<span class="chip c-ok">已确认</span></li>
+  </ol>
+</div>
+
+<section>
+  <div class="sec-head"><span class="num">01</span><h2 class="sec">一张地图：先把「路由」拆开</h2></div>
+  <p class="sec-lede">这六层<strong>不是一条请求流水线上的六道关</strong>，而是两组不同的东西：编排在请求路径之外，由人按任务决策；语义 / 接入 / 服务 / 实例 / 记忆在请求路径上，由系统按请求逐个决策。行业把每一层都叫过「路由」，这是大部分误判和错配的根源。</p>
+
+  <div class="layer-map">
+    <div class="lm-zone off">
+      <div class="lm-zone-hd"><span class="lm-tag">请求路径之外</span> 人做主 · 任务 / 会话级决策</div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>编排层</b>选哪个 harness</div>
+        <div class="lm-items">
+          <span class="lm-item hi">Orca</span>
+          <span class="lm-item hi">T3 Code</span>
+          <span class="lm-item hi">Multica</span>
+          <span class="lm-item">Conductor</span>
+        </div>
+      </div>
+      <div class="lm-note">
+        <b>不要和编排框架混为一谈：</b>LangGraph、Claude Agent SDK、AutoGen 是<strong>应用内</strong>的编排库（你定义节点图，模型由你在代码里绑定）；Orca / T3 Code / Multica 是<strong>跨 CLI harness</strong>的工作台（人挑 agent、挑结果）。前者是库，后者是产品。
+      </div>
+    </div>
+
+    <div class="lm-zone on">
+      <div class="lm-zone-hd"><span class="lm-tag on">请求路径上</span> 系统做主 · 逐请求决策</div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>语义层</b>选哪个模型</div>
+        <div class="lm-items">
+          <span class="lm-item hi2">Cursor Router</span>
+          <span class="lm-item hi2">vLLM Semantic Router</span>
+          <span class="lm-item hi2">阿里云 AI 网关智能路由</span>
+          <span class="lm-item">Not Diamond</span>
+          <span class="lm-item">Ramp Router</span>
+          <span class="lm-item">RouteLLM<span style="color:var(--muted);font-size:10.5px"> · OSS 参考实现</span></span>
+          <span class="lm-item dead">Manifest Router</span>
+          <span class="lm-item dead">Martian</span>
+        </div>
+      </div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>切换层</b>agent 本地换 provider</div>
+        <div class="lm-items">
+          <span class="lm-item hi2">Claude Code Router</span>
+          <span class="lm-item hi2">cc-switch</span>
+          <span class="lm-item hi2">CLIProxyAPI</span>
+        </div>
+      </div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>接入层</b>选哪个供应商</div>
+        <div class="lm-items">
+          <span class="lm-item">OpenRouter（→Stripe）</span>
+          <span class="lm-item">LiteLLM</span>
+          <span class="lm-item">Bifrost</span>
+          <span class="lm-item">Portkey（→PANW）</span>
+          <span class="lm-item">Cloudflare / Vercel AI Gateway</span>
+          <span class="lm-item">Higress / 阿里云 AI 网关</span>
+        </div>
+      </div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>服务层</b>打成标准端点</div>
+        <div class="lm-items">
+          <span class="lm-item">NVIDIA NIM</span>
+          <span class="lm-item">vLLM</span>
+          <span class="lm-item">SGLang</span>
+          <span class="lm-item">TensorRT-LLM</span>
+        </div>
+      </div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>实例层</b>选哪个副本</div>
+        <div class="lm-items">
+          <span class="lm-item">NVIDIA Dynamo</span>
+          <span class="lm-item">llm-d</span>
+          <span class="lm-item">AIBrix</span>
+          <span class="lm-item">Mooncake Conductor</span>
+          <span class="lm-item">SGLang Router</span>
+        </div>
+      </div>
+      <div class="lm-band">
+        <div class="lm-lbl"><b>记忆层</b>KV cache 放哪</div>
+        <div class="lm-items">
+          <span class="lm-item">LMCache</span>
+          <span class="lm-item">Mooncake Store</span>
+          <span class="lm-item">SGLang HiCache</span>
+          <span class="lm-item">vLLM APC</span>
+        </div>
+      </div>
+      <div class="lm-note">
+        <b>记忆层不是路由器：</b>LMCache / Mooncake 是把 KV cache 从 GPU HBM 卸载到 CPU / 磁盘 / 远端池的<strong>存储层</strong>，本身不做副本选择。但它决定了实例层的选择空间——<strong>缓存挂在哪个副本上，直接决定该副本对某条请求是不是最优</strong>。
+      </div>
+    </div>
+
+    <div class="lm-arrow">
+      <b>关键事实：跨层信号没有打通。</b>语义层（任务难度）拿不到记忆层的缓存位置，也拿不到实例层的实时负载；接入层不知道 GPU 在烧什么；实例层不知道这个请求值多少钱。
+      相邻层确有跨界产品——NVIDIA 横跨服务层 + 实例层，vLLM Semantic Router 自称「模型与算力的可编程决策层」，Bifrost 在接入层里带了复杂度路由——但真正需要跨的是<strong>「语义 ↔ 记忆 / 实例」</strong>这一刀，目前没有一家做到。这也是判断任何一家「智能路由」成熟度的第一把尺子。
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">02</span><h2 class="sec">三种同名不同义的「路由」</h2></div>
+  <p class="sec-lede">这三件事经常被混为一谈，但客群、技术栈、赚钱方式完全不同。混着谈，就没法选型。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>决定什么</th><th>代表</th><th>2026 状态</th><th>技术本质</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>聚合路由</strong></td>
+          <td>同一个模型，选哪个供应商</td>
+          <td class="mono">OpenRouter / LiteLLM / Bifrost</td>
+          <td><span class="chip c-ok">赢麻了</span></td>
+          <td>按价格、延迟、可用性做确定性选择</td>
+        </tr>
+        <tr>
+          <td><strong>语义路由</strong></td>
+          <td>每个请求，选不同模型</td>
+          <td class="mono">RouteLLM / vLLM SR / Not Diamond</td>
+          <td><span class="chip c-one">退潮</span></td>
+          <td>分类器 / 学习式模型预测任务难度</td>
+        </tr>
+        <tr>
+          <td><strong>多 harness 编排</strong></td>
+          <td>人决定用哪个 agent 工具</td>
+          <td class="mono">Orca / T3 Code / Multica</td>
+          <td><span class="chip c-ok">爆发</span></td>
+          <td>隔离工作区 + 人类挑选结果</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">「聚合」与「语义」听上去一样，经济学上却是<strong>相反</strong>的赌注：前者赌「模型会越来越多，需要一扇统一大门」，后者赌「模型之间的价差会一直大到能赚」。2026 年的结果是前者赢、后者输——因为实验室把价差抹平了。</p>
+
+  <div class="evidence neg">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      Manifest 的正面反证：他们自己砍掉了路由器
+    </h4>
+    <p>开源 LLM 网关 Manifest 于 2026 年 3 月上线路由器，把请求分到 simple / standard / complex / reasoning 四档复杂度。<strong>6 月废弃，9 月 1 日彻底关停</strong>——基于 7000 个云用户、4 个月真实使用的数据。原文四条论证：</p>
+    <p><strong>① 复杂度无法只从 prompt 推断。</strong>「评估并改进 $GIT_REPO 的测试」这个 prompt，指向个人网站是简单任务，指向 Linux kernel 就是极难任务——而决定难度的上下文要到工具调用之后才浮现。</p>
+    <p><strong>② 缓存比路由更能降本。</strong>缓存读取比未缓存输入便宜 75%–90%；system prompt 和对话历史都在前缀，天然适合 prefix cache。缓存感知的路由器要靠「粘性」抵消自己，价值反而打对折。</p>
+    <p><strong>③ 路由破坏行为一致性。</strong>工程师应当像画家知道用什么笔一样，清楚每个模型的取舍；工作中途换模型会降低整体质量，也会让人失去对工具的掌控。</p>
+    <p><strong>④ 不可预测性本身有成本。</strong>在自动化 agent 工作流里，多一层不确定性意味着 eval、system prompt、可观测性全都更难维护。省下的钱会在别处还回去，而那笔账更难算。</p>
+    <cite>来源：Manifest《Everyone is building LLM routers, we deprecated ours》| Bruno Perez | manifest.build/blog/why-we-deprecated-our-llm-router/ | 2026-07-31 · 原文已逐段核对</cite>
+  </div>
+
+  <p class="tbl-note" style="margin-top:12px">这篇博客在 2026 年 7 月底引发全网讨论，因为它<strong>不是推理，是复盘</strong>——7000 个云用户、4 个月真实流量、然后亲手关停。而在此之后的第 06 节，学术界用五组受控独立评测给出了<strong>比这篇博客更硬、更可复核的否定结论</strong>。两者指向同一个方向。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">03</span><h2 class="sec">2026 格局：一年之内，三次洗牌</h2></div>
+  <p class="sec-lede">这条时间线是本次调研最有信息量的部分——它同时包含了「谁在被买走」和「谁在自砍」。</p>
+
+  <ol class="tl">
+    <li>
+      <span class="when">2026-01-13</span>
+      <div class="what">Multica 仓库创建</div>
+      <div class="detail">人和 agent 团队的任务板，Go 编写。2026 年三个 agent 编排爆款中最早开源的一个。</div>
+    </li>
+    <li>
+      <span class="when">2026-02-08</span>
+      <div class="what">T3 Code 仓库创建</div>
+      <div class="detail">coding agent 控制面，TypeScript。后来成为三者中 star 增长最快的一个。</div>
+    </li>
+    <li class="warm">
+      <span class="when">2026-03-03</span>
+      <div class="what">Mintlify 收购 Helicone</div>
+      <div class="detail">当日起 Helicone 即转入<strong>维护模式</strong>（继续安全更新与新模型支持，Mintlify 协助迁移）。2026-11-27 核实时，其官网横幅已变为「Helicone is now part of Experiential Labs」——即它经历了「独立 → Mintlify 收购 + 维护模式 → 再转至 Experiential Labs」三段归属，具体时间与转让方式官方未作说明。</div>
+    </li>
+    <li>
+      <span class="when">2026-03-17</span>
+      <div class="what">Orca 仓库创建（YC 背书）</div>
+      <div class="detail">ADE（Agent Development Environment），每个 agent 一个隔离 git worktree。</div>
+    </li>
+    <li class="hot">
+      <span class="when">2026-03-24</span>
+      <div class="what">LiteLLM 供应链攻击 #1</div>
+      <div class="detail">恶意版本 <code>1.82.7</code> / <code>1.82.8</code> 上架 PyPI，窃取 SSH 密钥、云凭据、K8s secret、<code>OPENAI_API_KEY</code> 等。入口是 CI 里被投毒的 Trivy 依赖泄露了 <code>PYPI_PUBLISH</code> token。攻击方 TeamPCP 同时攻击了 Trivy、Checkmarx KICS、Telnyx SDK。官方口径：仅存活约 40 分钟（其他渠道称约 3 小时，口径不一）。3 月 30 日发布干净版 <code>1.83.0</code>。</div>
+    </li>
+    <li>
+      <span class="when">2026-03</span>
+      <div class="what">Manifest 上线 LLM 路由器</div>
+      <div class="detail">四档复杂度分类，作为网关核心卖点。</div>
+    </li>
+    <li>
+      <span class="when">2026-04-30<br>→ 05-29</span>
+      <div class="what">Palo Alto Networks 收购 Portkey</div>
+      <div class="detail">4 月 30 日宣布意向收购（部分区域通稿标 5 月 7 日），5 月 29 日完成交割。Portkey 成为 Prisma AIRS 的 AI Gateway——<strong>路由被打包进「AI 运行时安全控制平面」</strong>，而不是当成独立省钱工具卖。交易金额官方未披露。</div>
+    </li>
+    <li>
+      <span class="when">2026-05-26</span>
+      <div class="what">OpenRouter $113M Series B，估值约 $13 亿</div>
+      <div class="detail">CapitalG 领投，NVentures、ServiceNow、MongoDB、Snowflake、Databricks 跟投。周处理量 25 万亿 tokens（半年内 5×），400+ 模型、80+ 供应商、800 万+ 用户。</div>
+    </li>
+    <li class="warm">
+      <span class="when">2026-06</span>
+      <div class="what">Manifest 废弃路由器</div>
+      <div class="detail">仅运行 3 个月。</div>
+    </li>
+    <li class="warm">
+      <span class="when">2026-07-22</span>
+      <div class="what">Cursor Router 发布</div>
+      <div class="detail">请求级分类器，60 万+ 线上请求训练，以用户满意度为 reward。Teams / Enterprise 默认能力。</div>
+    </li>
+    <li>
+      <span class="when">2026-07-31</span>
+      <div class="what">Manifest 公开复盘博客</div>
+      <div class="detail">《Everyone is building LLM routers, we deprecated ours》成为全网讨论的参考基准。</div>
+    </li>
+    <li class="hot">
+      <span class="when">2026-08-19</span>
+      <div class="what">Stripe 宣布同意收购 OpenRouter</div>
+      <div class="detail">Stripe 官方新闻稿确认收购「领先的 AI 模型网关和路由平台」，覆盖 80+ 供应商 400+ 模型，客户含 NVIDIA、Zoom、Lovable。OpenRouter 保留品牌、产品与路线图独立运营。<strong>成交价双方未披露</strong>——媒体报道口径不一：NYT 称 75 亿美元（其中约 15 亿给创始人）、Axios 称逾 80 亿（主要以股票支付）、The Information 引多方信源称 70–75 亿区间。Stripe 联合创始人 Patrick Collison 的定调值得原样引用：<em>「token 是使用 AI 进行构建的公司的核心货币……我们认为智能将是多模型的：没有任何单一模型可以完美胜任每项任务，开发者需要一个中立层来协调和管理所有这些模型。」</em></div>
+    </li>
+    <li>
+      <span class="when">2026-09-01</span>
+      <div class="what">Manifest 彻底关停路由器</div>
+      <div class="detail">产品线转向 Autofix 自愈 + 网关 + 可观测 + MCP。</div>
+    </li>
+    <li>
+      <span class="when">2026-10-11</span>
+      <div class="what">OpenRouter 与 Stripe 交易交割完成</div>
+      <div class="detail">从 WSJ 独家（07-23）到 Bloomberg 报道敲定逾 70 亿美元（08-16）到双方宣布（08-19），最后交割历时约 10 周。</div>
+    </li>
+    <li class="hot">
+      <span class="when">2026-10-21</span>
+      <div class="what">LiteLLM 供应链攻击 #2</div>
+      <div class="detail"><code>1.107.0</code> 的全部 7 个 wheel 在 PyPI 被投毒；容器 tag <code>v1.107.0</code>、<code>latest</code>、<code>main-latest</code>、<code>main-stable</code> 在 Docker Hub / GHCR 同步污染，<strong>且携带旧 cosign 密钥的有效签名</strong>——证明签名只能说明「哪个流水线构建的」，不能证明「源码是干净的」。</div>
+    </li>
+    <li>
+      <span class="when">2026-11-26</span>
+      <div class="what">三个编排产品仍在日更</div>
+      <div class="detail">Orca / T3 Code / Multica 三个仓库最后提交均在 2026-11-26。</div>
+    </li>
+  </ol>
+  <p class="tbl-note">读法：<strong>「省钱工具」在被收购，「省钱算法」在被关停，「干活的工作台」在被疯狂复制。</strong>三件事同时发生在同一年，不是巧合。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">04</span><h2 class="sec">你举的三个例子：它们其实没做「路由」</h2></div>
+  <p class="sec-lede">下面数据由 GitHub API 于 2026-11-27 直接拉取，非二手转述。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>Stars</th><th>创建</th><th>最后提交</th><th>协议</th><th>核心抽象</th><th>「选模型」的机制</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Orca</strong><br><span class="mono" style="color:var(--muted)">stablyai/orca</span></td>
+          <td class="num">138,813</td>
+          <td class="num">2026-03-17</td>
+          <td class="num">2026-11-26</td>
+          <td class="num">MIT</td>
+          <td>隔离 git worktree，一个 agent 一个工作区；5 个 agent 并行跑同一 prompt，人挑结果</td>
+          <td><strong>人做主</strong>：显式指定 agent，或并行跑多个再比较</td>
+        </tr>
+        <tr>
+          <td><strong>T3 Code</strong><br><span class="mono" style="color:var(--muted)">pingdotgg/t3code</span></td>
+          <td class="num">79,930</td>
+          <td class="num">2026-02-08</td>
+          <td class="num">2026-11-26</td>
+          <td class="num">MIT</td>
+          <td>coding agent 控制面；thread 内可随时切模型；一键生成 PR</td>
+          <td><strong>人做主</strong>：thread 内手动切换</td>
+        </tr>
+        <tr>
+          <td><strong>Multica</strong><br><span class="mono" style="color:var(--muted)">multica-ai/multica</span></td>
+          <td class="num">58,077</td>
+          <td class="num">2026-01-13</td>
+          <td class="num">2026-11-26</td>
+          <td class="num">Other<br><span style="color:var(--muted);font-size:11px">Multica License</span></td>
+          <td>任务板 + 工作流交接；接入 31 款 coding agent；技能复用；多消息渠道（飞书 / 钉钉 / 企微 / 微信）</td>
+          <td><strong>人做主</strong>：建任务时指定 agent，按工作流状态交接</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <div class="evidence pos">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        三者的共同点，比差异更重要
+      </h4>
+      <p>三个都是 <strong>BYO subscription</strong>（自带 Claude Code / Codex / Cursor 订阅），都不卖 token，都不托管模型。它们卖的是<strong>「让人的意图被正确分发到合适的执行器」</strong>——是编排，不是路由。</p>
+      <p>这恰好绕开了语义路由最难的那个问题：<strong>谁来判定任务难度</strong>。在这里，判定者是人。人知道这个任务是自己要顺手改的 CSS，还是一次跨三个服务的架构重构。</p>
+    </div>
+    <div class="evidence">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        协议差异值得注意
+      </h4>
+      <p>Orca 与 T3 Code 是标准 <strong>MIT</strong>，可自由商用、fork、可嵌入自有产品。Multica 的 LICENSE 标题是「Multica License」，内容为 <strong>Apache-2.0 全文 + Part I 附加条件</strong>（<code>server/ee/</code>、<code>packages/ee/</code> 另受商业许可约束）；官方 FAQ 明确：组织内部使用免费自托管，<strong>对外提供托管服务或嵌入自己销售的产品需要商业授权</strong>。</p>
+      <p>要选型的话，这是三个里面唯一的实质法律差异。</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:22px">
+    <table>
+      <thead><tr><th>工程含义</th><th>A · 多 harness 编排（Orca / T3 Code / Multica）</th><th>B · 多模型路由（Cursor Router / Ramp）</th></tr></thead>
+      <tbody>
+        <tr><td><strong>决策主体</strong></td><td>人（偶尔由 coordinator agent 派发）</td><td>系统（分类器 / 规则 / 策略引擎）</td></tr>
+        <tr><td><strong>决策粒度</strong></td><td>一次任务 / 一个 session / 一个 worktree</td><td>单个请求</td></tr>
+        <tr><td><strong>选什么</strong></td><td>选「哪个 harness」，模型由 harness 内部再定</td><td>选「哪个模型」，harness 固定</td></tr>
+        <tr><td><strong>可解释性</strong></td><td>高——人知道自己在用什么</td><td>低——Cursor Router 默认<strong>隐藏</strong>实际命中的模型，需管理员显式开启可见</td></tr>
+        <tr><td><strong>失败可复现</strong></td><td>高——同 harness 同模型，行为可复现</td><td>低——同输入可能命中不同模型</td></tr>
+        <tr><td><strong>缓存行为</strong></td><td>不受影响（同 session 不换模型）</td><td><strong>直接受影响</strong>——切模型使 prompt cache 失效</td></tr>
+        <tr><td><strong>评估方式</strong></td><td>对同一 harness 建评测集即可</td><td>必须先固定路由策略 + 记录路由决策，才能评测</td></tr>
+        <tr><td><strong>是否降低单请求成本</strong></td><td><strong>不降低</strong>，并行反而放大</td><td>目标是降低，但收益口径分歧极大</td></tr>
+        <tr><td><strong>适合场景</strong></td><td>一个复杂任务拆给多个不同强项的 agent</td><td>海量同质请求的批量流量（摘要、分类、简单改动）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">T3 Code 的 README 有一句话值得抄进内部规范：<em>「Change models in the middle of a thread. Let Claude hand a task to Codex.」</em>——它赌的是协议标准化（支持任何走 <strong>ACP</strong> 协议 的 agent），而不是功能清单。</p>
+
+  <h3>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+    编排层全景：谁在跑，谁已经死了
+  </h3>
+  <p class="sec-lede">这是第一版报告最大的缺口。补齐后发现的事实是：<strong>这一层不是「爆发」，是「大鱼吃小鱼 + 大量死亡」。</strong></p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>Stars</th><th>最后提交</th><th>协议</th><th>定位</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Orca</strong></td><td class="num">138,813</td><td class="num">2026-11-26</td><td class="num">MIT</td><td>worktree-native 桌面 ADE，27 款 agent</td></tr>
+        <tr><td><strong>paperclip</strong></td><td class="num">117,451</td><td class="num">2026-11-27</td><td class="num">MIT</td><td><strong>「agent 当员工」的控制面</strong>：每个 agent 有角色、上级、月度预算、组织架构工位</td></tr>
+        <tr><td><strong>ruflo</strong></td><td class="num">82,520</td><td class="num">2026-11-27</td><td class="num">MIT</td><td>自称「the original agent harness」，多玩家 swarm、联邦</td></tr>
+        <tr><td><strong>T3 Code</strong></td><td class="num">81,353</td><td class="num">2026-11-27</td><td class="num">MIT</td><td>coding agent 控制面，ACP 协议化</td></tr>
+        <tr><td><strong>Multica</strong></td><td class="num">58,077</td><td class="num">2026-11-26</td><td class="num">Multica License</td><td>人 + agent 混编任务板，31 款 CLI</td></tr>
+        <tr><td><strong>herdr</strong></td><td class="num">53,122</td><td class="num">2026-11-19</td><td class="num">Apache-2.0</td><td>「agent 住的运行时」，终端多路复用 / workspace manager</td></tr>
+        <tr><td><strong>oh-my-claudecode</strong></td><td class="num">41,088</td><td class="num">2026-11-26</td><td class="num">MIT</td><td><strong>Teams-first</strong> 多 agent 编排</td></tr>
+        <tr><td><strong>agent-orchestrator</strong></td><td class="num">15,203</td><td class="num">2026-11-27</td><td class="num">Apache-2.0</td><td>从 task 到 merged PR 的<strong>舰队级</strong>监督，桌面 + 移动端，35+ agent</td></tr>
+        <tr><td><strong>omnigent</strong></td><td class="num">11,583</td><td class="num">2026-11-27</td><td class="num">Apache-2.0</td><td><strong>meta-harness</strong>：换 harness 不改代码，<strong>策略与沙箱内置</strong></td></tr>
+        <tr><td><strong>superplane</strong></td><td class="num">10,163</td><td class="num">2026-11-27</td><td class="num">NOASSERTION</td><td>「Open source factory for one-shot engineering」</td></tr>
+        <tr><td><strong>claude-squad</strong></td><td class="num">8,874</td><td class="num">2026-11-13</td><td class="num">AGPL-3.0</td><td>终端 TUI，tmux 多 pane</td></tr>
+        <tr><td><strong>Emdash Classic</strong></td><td class="num">6,313</td><td class="num">2026-11-23</td><td class="num">Apache-2.0</td><td>并行跑 agent，隔离 git worktree，本地或 SSH</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>结局</th><th>时间</th><th>细节</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Conductor</strong></td><td><span class="chip c-one">加入 Meta，停止服务</span></td><td class="num">2026-11 起</td><td>11-04 停止新用户，11-13 Cloud 转只读，11-20 起删数据，Mac app 修到 2027 年初</td></tr>
+        <tr><td><strong>Vibe Kanban</strong></td><td><span class="chip c-one">公司 bloop 关停，转社区维护</span></td><td class="num">2026-04-10</td><td>28,831★，Apache-2.0。GitHub API 显示 2026-11-15 仍有提交、未归档，但 537 个 open issue 无人接手</td></tr>
+        <tr><td><strong>Crystal</strong></td><td><span class="chip c-one">弃用</span></td><td class="num">2026-02</td><td>换闭源付费继任者 Nimbalyst</td></tr>
+        <tr><td><strong>Superset</strong></td><td><span class="chip c-vendor">改名</span></td><td class="num">2026-10</td><td>→ Paradev，MIT</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        教训①：开源保不住代码，保不住数据
+      </h4>
+      <p>Vibe Kanban 的代码还在（<code>npx vibe-kanban</code> 照跑），但关停时被移除的是<strong>托管的 issues / comments / projects / orgs</strong>——也就是用户的任务、决策、评审历史。</p>
+      <p>你的工作流不是代码组成的，是任务、决策、评审历史和上下文。<strong>把看板做成纯文件（Markdown ticket），才扛得住公司倒闭。</strong></p>
+    </div>
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        教训②③：商业模式与维护速度
+      </h4>
+      <p><strong>「免费用户为主、找不到想做且能兴奋的商业模式」也是死因</strong>——bloop 的原话。给内部平台的启示：<strong>优先选有付费用户、有托管服务的商业产品做底座</strong>，免费开源项目只当能力补充。</p>
+      <p>agent CLI 是全行业迭代最快的软件之一，包裹它们的工具需要持续做兼容性适配——这份工作压在志愿者身上，<strong>「未维护」就是一个倒计时</strong>。</p>
+    </div>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>编排层细分</th><th>隔离方式</th><th>代表</th><th>谁适合</th></tr></thead>
+      <tbody>
+        <tr><td><strong>worktree 隔离</strong></td><td>每个 agent 一个 git worktree，共享本机环境</td><td>Orca、T3 Code、Emdash、Claude Squad、Paradev</td><td>个人与小团队，成本最低</td></tr>
+        <tr><td><strong>容器隔离</strong></td><td>每个 agent 一个容器</td><td>Sculptor</td><td>需要更强环境隔离</td></tr>
+        <tr><td><strong>控制面 / 运行时</strong></td><td>后台服务 + 多客户端</td><td>T3 Code、herdr、ruflo</td><td>要跨设备、要长时间跑</td></tr>
+        <tr><td><strong>组织化控制面</strong></td><td>agent 有角色 / 上级 / 预算</td><td>paperclip、superplane、Multica</td><td>要治理与成本归因</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">一个现实上限：多数人在同一台机器上现实上限是 <strong>3–8 个并发 agent</strong>——再往上瓶颈是<strong>人的评审吞吐</strong>，不是 agent。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">05</span><h2 class="sec">切换层：最直接对标你原始需求的一层</h2></div>
+  <p class="sec-lede">这一层跑在 <strong>agent 进程与模型供应商之间</strong>，是开发者本地侧的代理，跟企业网关（接入层）不是一回事。<strong>它才是「不同任务用不同模型」真正被大规模使用的地方</strong>——而它的规模，比本文提到的任何一个编排层产品都大。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>项目</th><th>Stars</th><th>最后提交</th><th>协议</th><th>定位</th></tr></thead>
+      <tbody>
+        <tr><td><strong>cc-switch</strong><br><span class="mono" style="color:var(--muted)">farion1231/cc-switch</span></td><td class="num">157,534</td><td class="num">2026-11-27</td><td class="num">MIT</td><td>跨平台桌面 provider 管理器：Claude Code / Codex / OpenCode / DeepSeek Harness / Kimi Code / Grok 一键切换</td></tr>
+        <tr><td><strong>CLIProxyAPI</strong><br><span class="mono" style="color:var(--muted)">router-for-me/CLIProxyAPI</span></td><td class="num">59,575</td><td class="num">2026-11-27</td><td class="num">MIT</td><td>把 Antigravity / Codex / Claude Code / Grok Build / Devin <strong>包装成 OpenAI 兼容 API</strong></td></tr>
+        <tr><td><strong>Claude Code Router</strong><br><span class="mono" style="color:var(--muted)">musistudio/claude-code-router</span></td><td class="num">38,381</td><td class="num">2026-11-21</td><td class="num">MIT</td><td><strong>本地模型网关 + 控制面</strong>，按请求类型分配模型</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="evidence pos" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      Claude Code Router 的路由规则 =「决策依据 ②」的现成开源实现
+    </h4>
+    <p>它的 <code>Router</code> 配置块按<strong>请求类型</strong>分配模型，<strong>不需要动态分类器</strong>：</p>
+  </div>
+
+  <div class="bench-set" style="margin-top:10px">
+    <div class="bench">
+      <span class="bench-label"><code>default</code></span>
+      <div class="bench-track" style="background:transparent"><div class="bench-fill" style="width:0"></div></div>
+      <span class="bench-val" style="font-family:var(--sans);font-size:12.5px">常规编码</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label"><code>background</code></span>
+      <div class="bench-track" style="background:transparent"><div class="bench-fill" style="width:0"></div></div>
+      <span class="bench-val" style="font-family:var(--sans);font-size:12.5px">廉价杂活（diff 摘要 / 分支命名 / 上下文压缩）</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label"><code>think</code></span>
+      <div class="bench-track" style="background:transparent"><div class="bench-fill" style="width:0"></div></div>
+      <span class="bench-val" style="font-family:var(--sans);font-size:12.5px">推理密集型（规划）</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label"><code>longContext</code></span>
+      <div class="bench-track" style="background:transparent"><div class="bench-fill" style="width:0"></div></div>
+      <span class="bench-val" style="font-family:var(--sans);font-size:12.5px">超过 60,000 token 的长上下文</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label"><code>webSearch</code> / <code>image</code></span>
+      <div class="bench-track" style="background:transparent"><div class="bench-fill" style="width:0"></div></div>
+      <span class="bench-val" style="font-family:var(--sans);font-size:12.5px">联网搜索 / 图像（beta）</span>
+    </div>
+    <div class="bench-axis">
+      每项值是 <code>provider,model</code> 形式，<code>/model</code> 命令可中途覆盖。<strong>还有两个更值得抄的机制：</strong>
+      ① <strong>子代理级路由</strong>——prompt 开头嵌 <code>&lt;CCR-SUBAGENT-MODEL&gt;provider,model&lt;/CCR-SUBAGENT-MODEL&gt;</code>，即可为子代理单独指定模型；
+      ② <strong>自定义路由脚本</strong>——写一个 JS 模块返回 <code>provider,model</code>，用 <code>CUSTOM_ROUTER_PATH</code> 指定，这是「规则路由」的可编程形态。
+    </div>
+  </div>
+
+  <div class="evidence neg" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      但这条路有明确代价
+    </h4>
+    <p><strong>缓存与工具调用会退化</strong>：prompt caching、native computer use、tool-use 严格性在 Anthropic 之外都打折。</p>
+    <p><strong>Claude Code 的 edit 格式是给 Claude 调的</strong>：换模型后 diff 行号错、上下文缺失、hunk 格式错乱，agent 反复重试。解法是加一层独立的「快应用」模型做确定性合并（Morph Fast Apply 口径约 98% 准确率、10,500 tokens/s，<span class="chip c-vendor">厂商自报</span>）。</p>
+    <p><strong>版本耦合</strong>：路由依赖 Claude Code 的内部请求格式，CLI 升级可能静默打断路由 → 必须锁版本。</p>
+  </div>
+
+  <div class="evidence" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      一个二手源已被一手数据推翻
+    </h4>
+    <p>有站点称 Claude Code Router 已 EOL、2026-01-06 后停更、不兼容 Claude Code 2.x。GitHub API 实测 <code>pushed_at = 2026-11-21</code>，仓库未归档，v3.1.6 于 2026-11-21 发布。<strong>以 API 为准，那条是过时快照。</strong></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">06</span><h2 class="sec">成本-质量的真实曲线长什么样</h2></div>
+  <p class="sec-lede">目前唯一有公开、可核对、且口径说明清楚的实测量化数据，来自 Cursor Router。</p>
+
+  <div class="bench-set">
+    <div class="bench">
+      <span class="bench-label">Auto · Balance 模式</span>
+      <div class="bench-track"><div class="bench-fill" style="width:36.5%"></div></div>
+      <span class="bench-val">$4.63</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label">Auto · Intelligence 模式</span>
+      <div class="bench-track"><div class="bench-fill mid" style="width:53.3%"></div></div>
+      <span class="bench-val">$6.76</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label">全部走 Opus 4.8</span>
+      <div class="bench-track"><div class="bench-fill base" style="width:57.9%"></div></div>
+      <span class="bench-val">$7.34</span>
+    </div>
+    <div class="bench">
+      <span class="bench-label">全部走 Fable 5</span>
+      <div class="bench-track"><div class="bench-fill hi" style="width:100%"></div></div>
+      <span class="bench-val">$12.69</span>
+    </div>
+    <div class="bench-axis">
+      <strong>口径：</strong>每次 commit 的成本，Cursor 官方博客《Introducing Cursor Router》图表数据。
+      官方另称：GPT-5.6 Sol 与 Intelligence 模式成本相当，但用户满意度更低（未给出具体数值）。
+      <span class="chip c-vendor">厂商自报</span>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px">
+        <svg viewBox="0 0 24 24" width="15" height="15" style="color:var(--primary)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        两个节省口径，别混用
+      </h4>
+      <p style="margin:0;font-size:13.5px">在线 A/B 测试（数百万请求）：<strong>60%</strong> 节省。早期接入企业客户实数：<strong>30–50%</strong>。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">后者才是生产可参考的值；前者是混合流量下的上限。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px">
+        <svg viewBox="0 0 24 24" width="15" height="15" style="color:var(--primary)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+        缓存感知，是最容易被漏掉的一项
+      </h4>
+      <p style="margin:0;font-size:13.5px">Cursor 的分类器<strong>把模型切换导致的 prompt cache 失效成本计入了训练数据与节省口径</strong>。多数路由方案悄悄回避这笔账。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">Manifest 指出：缓存读取比未缓存输入便宜 75%–90%。忽略缓存的节省数字会系统性虚高。</p>
+    </div>
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px">
+        <svg viewBox="0 0 24 24" width="15" height="15" style="color:var(--primary)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+        它的信号来自真实用户
+      </h4>
+      <p style="margin:0;font-size:13.5px">训练数据是 <strong>60 万+ 真实线上请求</strong>，reward 是用户满意度（AFC）与 <strong>keep rate</strong>（agent 产出的代码留在代码库里的比例）。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">这两个指标已经用了九个月评估每次模型发布——是有内部验证的度量体系。</p>
+    </div>
+  </div>
+
+  <div class="evidence neg" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+      现实校准：这些数字要打几折？
+    </h4>
+    <p>第三方独立评测给出的答案比厂商口径低得多：<strong>LLMRouterBench 的结论是，部分商业路由器在同等质量下并不优于「始终使用最佳模型」，现实收益约 25%</strong>；另一项独立复核（RouterBench）测得同等质量下的成本差异为 2–5×。OpenAI 曾上线 GPT-5 实时路由，后因免费与 Go 用户体验退化而回滚。<span class="chip c-one">单一来源</span></p>
+    <p><strong>结论区间应当这样用：</strong>学术口径（RouteLLM 85% / FrugalGPT 98%）测于公开数据集与旧一代模型；厂商口径（Cursor 60%、Ramp 客户均值 40%）测于自家流量；独立评测口径（~25%）最接近真实生产。规划预算时，用第三个数字做上限，第一个数字只配当学术引用。</p>
+    <cite>来源：The honest guide to LLM routing | Sean Geng | seangeng.com/writing/the-honest-guide-to-llm-routing | 2026-06</cite>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="card">
+      <h4 style="margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px">
+        <svg viewBox="0 0 24 24" width="15" height="15" style="color:var(--primary)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        成本套利型：Ramp Router
+      </h4>
+      <p style="margin:0;font-size:13.5px">2026-08-19 上线（router.com），27 个模型、月路由 2.75T+ tokens、<strong>2026 年内路由免费</strong>。四种策略：flex tier（延迟够就降配）、shadow models（候选跑真实流量但不返回）、benchmark routing（Ramp SWE-Bench，源自真实生产任务而非公开榜单）、NVIDIA Switchyard（常规轮次走便宜模型，只在最后升级）。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">自报：内部同产出降 30%、客户均值 40%、单客户宣称 92%。</p>
+    </div>
+    <div class="card" style="border-color:rgba(176,99,103,.24);background:var(--rose-soft)">
+      <h4 style="margin:0 0 8px;font-size:14px;color:var(--rose);display:flex;align-items:center;gap:7px">
+        <svg viewBox="0 0 24 24" width="15" height="15" style="color:var(--rose)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        评估 Ramp 时必须问的第一题
+      </h4>
+      <p style="margin:0;font-size:13.5px">Ramp Router <strong>默认保存模型输入、输出与 tool calls 一年</strong>（产品改进前剥离 PII），可在设置中关闭。Cursor 明确把缓存击穿计入了收益，Ramp 未见同类公开声明——<strong>它的节省口径是否包含缓存损失，官方没有说</strong>。</p>
+      <p style="margin:8px 0 0;font-size:13px;color:var(--muted)">企业内跨信任边界场景，这一条直接决定能不能用。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">07</span><h2 class="sec">学术界的独立复核：动态路由到底有没有用</h2></div>
+  <p class="sec-lede">2025–2026 有五组受控的独立评测，结论比 Manifest 的博客更硬。这一节是整份报告里最该被认真读的部分。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>评测</th><th>规模</th><th>核心结论</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Task- &amp; Session-Level Model Routing</strong><br><span class="mono" style="color:var(--muted)">arXiv 2608.14641</span></td>
+          <td>290 个冻结任务 × 2,610 个锁定候选结果矩阵 × 4 个开源 router × 4 个 benchmark（RouterBench / BFCL v4 / tau2-bench / WebArena）</td>
+          <td><strong>3 个被测 router 输出恒定或近似恒定的档位分配</strong>——它们实质上就是固定 tier。Always-Mid 在 3 个 benchmark 上与最佳 router 完全打平，第 4 个差距 &lt; 0.003</td>
+        </tr>
+        <tr>
+          <td><strong>RouterArena</strong><br><span class="mono" style="color:var(--muted)">arXiv 2510.00202 · ICLR 2026</span></td>
+          <td>8,400 query / 9 领域 / 44 类别（按 Bloom's taxonomy 标定难度），评测 27 个 router</td>
+          <td><strong>没有任何 router 在所有指标上都排第一</strong>。最接近 oracle 的 MIRT-BERT 也只达 oracle 约 77% 准确率，却花费 oracle 约 5 倍成本</td>
+        </tr>
+        <tr>
+          <td><strong>LLMRouterBench</strong><br><span class="mono" style="color:var(--muted)">arXiv 2601.07206</span></td>
+          <td>21 个数据集 / 33 个模型 / 40 万+ 实例 / 10 个 routing baseline</td>
+          <td>统一评测下<strong>许多 routing 方法表现相近</strong>；若干近期方法（包括商业路由器）<strong>无法稳定胜过简单基线</strong>；与 Oracle 的差距主要来自 model-recall failures</td>
+        </tr>
+        <tr>
+          <td><strong>When LLM Routers Overpay</strong><br><span class="mono" style="color:var(--muted)">arXiv 2602.03478</span></td>
+          <td>RouterBench 全量 + 预算扫描</td>
+          <td>发现 <strong>routing collapse</strong>：预算放宽时 router 反而系统性选择最强最贵的模型，GPT-4 调用率迅速饱和到接近 100%</td>
+        </tr>
+        <tr>
+          <td><strong>How Robust Are Router-LLMs?</strong><br><span class="mono" style="color:var(--muted)">arXiv 2504.07113</span></td>
+          <td>3 个偏好学习 router + 2 个商业 router，DSC benchmark（coding / translation / math / instructions / knowledge / jailbreaking）</td>
+          <td>BERT-based router <strong>把所有 coding 和 math query 都发给最强 LLM</strong>；<strong>把 jailbreak 请求路由到更弱的模型，抬高安全风险</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid2" style="margin-top:14px">
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        三条最致命的发现
+      </h4>
+      <p><strong>① 很多「路由器」只是常量策略的复杂包装。</strong>在 290 个冻结任务上，4 个被测 router 里有 3 个输出的档位分配几乎不变；唯一有实质随内容变化的 vLLM Semantic Router，<strong>在四个 benchmark 上都没有最高的观测成功率</strong>，且任务级优越性检验<strong>未能检出它相对「按份额匹配的盲分配」的优势</strong>。</p>
+      <p><strong>② 所有 router 共享同一个失效模式：对冲贵模型。</strong>RouterArena 测遍 27 个 router 后发现，<strong>即使便宜模型本可正确作答，它们仍倾向于选贵模型</strong>。这不是某个产品的实现缺陷，是当前路由范式的系统性问题。</p>
+      <p><strong>③ 原因被定位到了训练目标本身。</strong><em>objective–decision mismatch</em>——router 被训练来预测<strong>标量性能分</strong>，而路由决策本质上是对候选模型做<strong>离散比较</strong>；小的预测误差就会翻转相对排序，触发次优选择。解法 EquiRouter 用成对排序损失直接学 query-dependent 的模型排序，在 RouterBench 上于 GPT-4 级性能下再降约 17% 成本。</p>
+    </div>
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        一个被忽略的安全警告
+      </h4>
+      <p><em>How Robust Are Router-LLMs?</em> 发现 BERT-based router 会<strong>把 jailbreak（越狱）请求路由到更弱的模型</strong>——难度分类器在无意中承担了安全分级语义，反而抬高安全风险。</p>
+      <p>这条对当下流行架构是直接警告：<strong>vLLM Semantic Router 正是把 domain / complexity / jailbreak / pii / language / context / keyword 七类信号交给同一个决策层</strong>。「这个请求难不难」和「这个请求安不安全」是两个正交维度，合并训练时容易互相污染。</p>
+      <p>给内部平台的直接动作：<strong>安全判定（越狱 / PII / 注入检测）必须与难度分级走不同的模型和不同的训练数据，不要图省事合成一个。</strong></p>
+    </div>
+  </div>
+
+  <div class="evidence" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      训练信号本身可能是有偏的
+    </h4>
+    <p><strong>The Leaderboard Illusion</strong>（arXiv 2504.20879，Cohere Labs 等，NeurIPS 2025 Datasets &amp; Benchmarks Track）审计了约 200 万场 Arena 战斗、243 个模型、42 个 provider，发现三处系统性偏斜：未披露的私有测试、选择性撤回弱模型、以及 Arena 数据访问的不对称。</p>
+    <p>具体数字：Google 获得约 <strong>19.2%</strong>、OpenAI 约 <strong>20.4%</strong> 的全部 Arena 数据，而<strong>83 个开源权重模型合计只有约 29.7%</strong>；243 个公开模型中有 <strong>205 个被无通知移除</strong>，而官方正式 deprecate 的只有 47 个。训练预算固定时，把 Arena 训练数据占比从 0% 提到 70%，Llama-3.1-8B-Instruct 在 ArenaHard 上的胜率从 23.5% 升到 49.9%，<strong>而独立知识基准准确率毫无提升</strong>。</p>
+    <p><strong>推论：</strong>RouteLLM 的训练信号来自 Chatbot Arena 偏好数据，所以它的 router 学到的是「Arena 分布上的难度偏好」。论文证明的「router 会泛化到新模型对」，<strong>不等于「会泛化到新任务分布」</strong>。</p>
+  </div>
+
+  <h3>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg>
+    商业产品速查：2026-11 各自站在哪里
+  </h3>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>产品</th><th>2026-11 的定位</th><th>决策机制</th><th>计费方式</th><th>关键自报数字</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Not Diamond</strong></td>
+          <td>coding agent 专用路由决策层——<strong>明确说自己不是网关</strong>，只出建议，由你选定的 gateway / harness 执行</td>
+          <td>学习式，在生产流量上持续学习</td>
+          <td><strong>$0.05 / 百万 tokens routed</strong>——按「被路由的 token 量」计费，<strong>不是</strong>按模型调用计费</td>
+          <td>准确率 +39%（Rootly 证言）、官网计算器默认假设下 25%</td>
+        </tr>
+        <tr>
+          <td><strong>Martian</strong></td>
+          <td><strong>已不再是「模型路由器」公司</strong>——官网现在是一篇可解释性研究实验室宣言，<strong>首页已无任何路由产品入口</strong></td>
+          <td>新形态 Ship：runtime execution search（混合 / 级联 / 集成，目标是行为等价而非换弱模型）</td>
+          <td>Gateway 按 provider list price 透传</td>
+          <td>Ship：每请求<strong>保证</strong>降 50%，由质量 SLA 担保</td>
+        </tr>
+        <tr>
+          <td><strong>OpenRouter Auto</strong></td>
+          <td>平台内自动选模，由 Not Diamond 驱动</td>
+          <td>单一 <code>cost_quality_tradeoff</code> 滑杆（0–10，默认 7）在轮换模型池中选择</td>
+          <td>无额外路由费；credit 购买 5.5%，BYOK 每月前 100 万请求免费后收 5%</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>AWS Bedrock IPR</strong></td>
+          <td>同族双模型提示路由</td>
+          <td>逐请求预测各模型性能，再路由</td>
+          <td>按模型 token 计，无独立路由费</td>
+          <td>成本降 <strong>≤30%</strong>；<strong>硬约束：只能配同一模型家族内的两个模型</strong>；未公开 benchmark 方法学</td>
+        </tr>
+        <tr>
+          <td><strong>Tokenless</strong>（YC S26）</td>
+          <td>drop-in 网关，机制最有意思的新玩家</td>
+          <td><strong>反向投机执行</strong>：同时向一组模型 fan-out，实时观察推理轨迹，一旦某模型明显领先就选中它并取消其余，<strong>只对赢家计费</strong></td>
+          <td>订阅价未公开</td>
+          <td>TerminalBench 2.1：PRO 72% solved @ $0.32/task；计算器 34% 混合节省</td>
+        </tr>
+        <tr>
+          <td><strong>Unify</strong></td>
+          <td><strong>路由已退场</strong>，转向 agent 持续学习</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">注意 OpenRouter 内部有<strong>两层完全不同的机制</strong>，常被混为一谈：<code>openrouter/auto</code> 是<strong>换模型</strong>（Not Diamond 驱动），而 <code>:nitro</code> / <code>:floor</code> 是<strong>同一模型换 provider</strong>（<code>:nitro</code> 优化吞吐，<code>:floor</code> 优化成本），只是一行 slug 后缀，不是模型选择策略。</p>
+
+  <div class="evidence pos" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      评测动态路由的最低标准，现在有了
+    </h4>
+    <p>上述三篇评测论文共同提出一条硬要求，<strong>应该直接写进你们的评测规范</strong>：<strong>固定 tier 基线（Always-Cheap / Always-Mid / Always-Strong）与所选档位分布，必须作为路由器评测的必要对照。</strong></p>
+    <p>意思是——如果你的路由策略把 60% 流量打到便宜模型，而一个「永远用中间档」的静态策略也能达到同样效果，那么这套路由<strong>没有产生任何任务级价值</strong>，它只是换了一种方式表达常量分配。这条标准能把「我们上了路由器，省了 30%」这种自证式的结论，直接降级成一句无意义的数字。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">08</span><h2 class="sec">四种路由算法，代价与失效模式</h2></div>
+  <p class="sec-lede">路由决策的实现方式可以归为四类，选错类型比选错产品更致命。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>类型</th><th>输入特征</th><th>决策延迟</th><th>训练成本</th><th>典型失效模式</th><th>代表</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>规则路由</strong></td>
+          <td>意图标签、长度、租户、预算</td>
+          <td>&lt; 1 ms</td>
+          <td>零</td>
+          <td>规则写不全；模型迭代后规则腐化</td>
+          <td class="mono">阿里云 auto/cheap<br>LiteLLM 条件路由</td>
+        </tr>
+        <tr>
+          <td><strong>分类器路由</strong></td>
+          <td>query、context、复杂度、领域</td>
+          <td>10–40 ms</td>
+          <td>需标注样本</td>
+          <td>训练数据分布与线上流量漂移；<strong>难度不可从 prompt 推断</strong></td>
+          <td class="mono">Cursor Router<br>Not Diamond</td>
+        </tr>
+        <tr>
+          <td><strong>学习式路由</strong></td>
+          <td>偏好对 / 胜负率</td>
+          <td>20–100 ms</td>
+          <td>高（需偏好数据）</td>
+          <td>对模型版本高度敏感，模型换代即失效</td>
+          <td class="mono">RouteLLM（mf / sw_ranking）</td>
+        </tr>
+        <tr>
+          <td><strong>Embedding 相似度</strong></td>
+          <td>向量距离 + 预设意图簇</td>
+          <td>5–20 ms</td>
+          <td>低（聚类即可）</td>
+          <td>边界样本漂移；可解释、但表达力有限</td>
+          <td class="mono">vLLM Semantic Router</td>
+        </tr>
+        <tr>
+          <td><strong>Cascade 级联</strong></td>
+          <td>先便宜模型，判不过再升级</td>
+          <td>2× 延迟</td>
+          <td>中（需判别器）</td>
+          <td>最坏情况成本翻倍；需精确保存上下文</td>
+          <td class="mono">FrugalGPT<br>OpenRouter Jev 级联</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+    网关层的「路由深度」到底到哪一档
+  </h3>
+  <p>把 14 家网关与聚合平台按「路由决策实际用了多少信号」排成阶梯，结论比任何横评都清楚。</p>
+
+  <div class="ladder">
+    <div class="lad-row l5">
+      <div class="lad-lv">L5</div>
+      <div class="lad-cap"><b>per-prompt 质量预测（该选哪个模型）</b><span>按每一条 prompt 实时预测「便宜模型够不够好」，再做选择</span></div>
+      <div class="lad-who"><span class="none">网关层无人做到</span>。Maxim AI 自己的横评承认：RouteLLM 这类 learned router「选模选得好，但把 failover、budgets、audit 留给别的基础设施」</div>
+    </div>
+    <div class="lad-row l4">
+      <div class="lad-lv">L4</div>
+      <div class="lad-cap"><b>信号驱动的质量重排</b><span>用持续采集的线上信号自动重排候选</span></div>
+      <div class="lad-who"><strong>只有 OpenRouter Auto Exacto</strong>：每 5 分钟用吞吐 + tool-call 遥测 + 自建 benchmark 重评全部 provider。<strong>但它重排的是「同一个模型的不同 provider」，不是「该用哪个模型」</strong></div>
+    </div>
+    <div class="lad-row l3">
+      <div class="lad-lv">L3</div>
+      <div class="lad-cap"><b>复杂度路由（分类器）</b><span>按请求「难度」把简单请求压到便宜模型</span></div>
+      <div class="lad-who"><strong>只有 Bifrost</strong>（complexity router，分类器实现，非学习模型）；Orq.ai 的 Smart Router 声称按质量策略但方法未公开</div>
+    </div>
+    <div class="lad-row l2">
+      <div class="lad-lv">L2</div>
+      <div class="lad-cap"><b>规则式条件路由</b><span>按 metadata / header / 请求体字段 / CEL 表达式分支</span></div>
+      <div class="lad-who">Portkey、Cloudflare Dynamic Routing、Bifrost CEL、LiteLLM router、Vercel 有序 fallback chain</div>
+    </div>
+    <div class="lad-row l1">
+      <div class="lad-lv">L1</div>
+      <div class="lad-cap"><b>成本 / 延迟加权</b><span>按价格、延迟、权重、可用性分流量</span></div>
+      <div class="lad-who">OpenRouter、Bifrost、Requesty、Cloudflare、LiteLLM、Higress</div>
+    </div>
+    <div class="lad-row l0">
+      <div class="lad-lv">L0</div>
+      <div class="lad-cap"><b>Table stakes</b><span>静态 fallback / 重试 / 超时 / 限流 / 统一 OpenAI 兼容接口</span></div>
+      <div class="lad-who">全部 14 家，无一例外</div>
+    </div>
+  </div>
+
+  <div class="evidence pos" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      这张阶梯解释了整份报告
+    </h4>
+    <p><strong>网关层没有一家做到 L5。</strong>能做到 per-prompt 质量预测的 Cursor Router，是在自家 IDE 的 harness 内部做的——它有别家网关拿不到的东西：几十万条带反馈标签的线上请求。</p>
+    <p>换句话说：<strong>L5 不是「网关做得不够好」，而是「网关做不了」</strong>——它缺少判定「便宜模型够不够好」的标签数据。想要 L5，就得自己拥有流量与反馈，而不是买一个网关。</p>
+  </div>
+
+  <h3>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+    厂商 benchmark 数字的可信度分级
+  </h3>
+  <p>网关厂商的延迟数字彼此矛盾且测量条件互不相同，直接横比会得出错误结论。按可采信度分四级：</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>等级</th><th>典型数字</th><th>为什么是这个等级</th></tr></thead>
+      <tbody>
+        <tr><td><strong>A</strong> 第三方统一条件复现</td><td><span class="chip c-gap">基本不存在</span></td><td>全网没有一个「同一台机器、同一 mock 上游、同一 prompt 长度、同时测 3 个以上网关」的公开独立横评</td></tr>
+        <tr><td><strong>B</strong> 方法透明、利益相关可标注</td><td>TrueFoundry 测 Kong / Bifrost（1 vCPU、mock 上游、k6、轮次与边界全披露）</td><td>目前最值得采信的一组，但作者自己也是网关厂商，文中反复推自家产品，并明确声明两篇测试条件不同不可互比</td></tr>
+        <tr><td><strong>C</strong> 厂商自测、条件披露中等</td><td>LiteLLM 8ms P95 @1,000 RPS、Bifrost 11µs @5,000 RPS、Helicone &lt;1ms、Requesty sub-50ms</td><td>数量级可参考；第三方在同条件跑出的结果比厂商自报差一个量级——因为测的是饱和点而非受控吞吐</td></tr>
+        <tr><td><strong>D</strong> 不可采信</td><td>Kong「比 LiteLLM 快 859%」、Portkey 20–40ms 开销、Cloudflare / Vercel 边缘 1–3ms</td><td>Kong 官方页面现已不展示该数字；Portkey 与 Cloudflare / Vercel 的数字<strong>未找到任何官方出处</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">一个值得记下的矛盾：Kong 自家 benchmark 称 LiteLLM 在约 2,000 RPS 时崩溃（8GB 内存、级联失败），而 LiteLLM 自称 2026 Q1 已达单实例 5,000 QPS 无失败。<strong>两家都用自己的数据讲对方不行，这个矛盾至今没有被第三方裁决过。</strong></p>
+
+  <div class="evidence neg" style="margin-top:18px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/></svg>
+      最有说服力的一个数据点：开源旗舰冻结了两年
+    </h4>
+    <p>RouteLLM（LMSYS，ICLR 2025 论文，arXiv 2406.18665）的 GitHub 仓库：<strong>5,739 stars，最后一次提交 2024-08-10</strong>，至今近两年未更新，43 个 issue 未关闭，Apache-2.0 但未归档。</p>
+    <p>它的 README 至今写着「在 MT-Bench 等基准上成本最多降低 85%，同时保持 95% 的 GPT-4 水平」——但这个数字测于 <code>gpt-4-1106-preview</code> vs <code>mixtral-8x7b</code> 那一代模型。官方自己也提醒：阈值需要用自己的流量重新校准。</p>
+    <p>与此同时，同一赛道里真正在持续迭代的是 <strong>vLLM Semantic Router</strong>（现已进入 <code>vllm-project</code> 组织，Go 重写，Apache-2.0，最后提交 2026-11-27），并且它已经<strong>从「语义路由器」重新定位为「模型与算力的可编程决策层」</strong>，配套发布 Decision 2.0 / 3.0、Vela 2.0 等开放路由模型（2026-10，HuggingFace 下载量 143K+）。</p>
+    <p><strong>推论：</strong>算法层在快速商品化，静止在 2024 年 GPT-4 时代论文数字上的产品已经是历史文物。要用 RouteLLM，只能当实现参考，不能当现成方案。</p>
+    <cite>来源：GitHub REST API 实测 lm-sys/RouteLLM 与 vllm-project/semantic-router，2026-11-27 · RouteLLM README 与 arXiv 2406.18665 · vllm-sr.ai 官网</cite>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">09</span><h2 class="sec">Anthropic 的数据：多 agent 与「换便宜模型」的真实代价</h2></div>
+  <p class="sec-lede">这一节直接回答「不同任务用不同模型」在 agent 场景该怎么设计。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v up">+90.2%</div><div class="k">多 agent（Opus 4 主 + Sonnet 4 子）相比单 agent Opus 4，在内部 research eval 上的提升</div></div>
+    <div class="stat"><div class="v">4×</div><div class="k">agent 相比普通对话的 token 消耗倍数</div></div>
+    <div class="stat"><div class="v down">15×</div><div class="k">多 agent 系统相比普通对话的 token 消耗倍数</div></div>
+    <div class="stat"><div class="v">80%</div><div class="k">token 使用量单独解释了 BrowseComp 评测中性能方差的比重（三因素合计 95%）</div></div>
+  </div>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="evidence pos">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/></svg>
+        最关键的一句：换便宜模型 + 多给 token 胜过硬模型 + 少给 token
+      </h4>
+      <p>原文：<em>「最新的 Claude 模型是 token 使用量上的效率倍增器——升级到 Claude Sonnet 4 带来的性能提升，大于把 Claude Sonnet 3.7 的 token 预算翻倍。」</em></p>
+      <p>这正是你「不同任务用不同模型」直觉的最强支撑：<strong>模型换代带来的收益 &gt; 堆 token</strong>。在同一代模型内堆 token 的边际收益是递减的，换到更合适的那一代才是数量级的差别。</p>
+      <cite>来源：Anthropic《How we built our multi-agent research system》| anthropic.com/research/multi-agent-research-system</cite>
+    </div>
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+        最容易被忽略的限制：编码场景不适合多 agent
+      </h4>
+      <p>原文：<em>「大多数编码任务中真正可并行的部分比研究任务少得多，而且 LLM agent 目前还不擅长实时协调与委派给其他 agent。」</em></p>
+      <p>Anthropic 自己划的适用边界是：<strong>任务价值足够高、能重度并行、信息超出单上下文窗口、需要对接大量复杂工具</strong>。多 agent 不是「更高级的编码方式」，而是另一套成本结构。</p>
+      <cite>来源：同上</cite>
+    </div>
+  </div>
+
+  <div class="evidence" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+      学术界给出了多 agent 的量化判据（2026 年最值得看的一篇）
+    </h4>
+    <p><strong>Kim et al.《Towards a Science of Scaling Agent Systems》</strong>（arXiv 2512.08296v3，Google Research / DeepMind / MIT，2026-04）用 <strong>260 组受控配置 × 6 benchmark × 5 架构 × 3 模型家族</strong>做了目前最系统的一次扫测。三条结论对内部平台直接可用：</p>
+    <p><strong>① 什么时候不要上多 agent：</strong>多 agent 相对单 agent 的增益区间是 <strong>+80.8% ~ −70.0%，均值 −0.3%（95% CI [−58.7%, +77.2%]）</strong>——也就是说<strong>平均而言没有收益</strong>。而当<strong>单 agent 成功率已经超过 45%</strong>时，多 agent 通常<strong>反而更差</strong>（能力饱和）。</p>
+    <p><strong>② 团队规模与协调开销：</strong>有效团队规模是 <strong>3–4 个</strong>；协调开销呈<strong>超线性</strong>（指数 1.724）；错误放大因子——独立式架构 <strong>17.2×</strong>、集中式 <strong>4.4×</strong>（单 agent 为 1.0×）。token 效率上，单 agent 每千 token 完成 67 个任务，集中式掉到 21，混合式只剩 <strong>14</strong>。</p>
+    <p><strong>③ 最关键的一条，直接支持你的原始判断：</strong>论文明确写道——<em>「我们的异构性实验表明，<strong>策略性地混合模型能力可以提升效率</strong>。」</em>这与 Anthropic「Opus 4 主 agent + Sonnet 4 subagent」的实践互为印证：<strong>按角色分配不同模型</strong>同时拿到了自动化收益和缓存/一致性好处。</p>
+    <cite>来源：Kim et al., Towards a Science of Scaling Agent Systems | arXiv 2512.08296v3 | 2026-04-08 · 另有 The Decoder / ACM Capital Partners 2025-12 报道</cite>
+  </div>
+
+  <div class="evidence neg" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      顺带一提：多 agent 辩论这条路已经退潮
+    </h4>
+    <p>2023 年「多 agent 辩论优于单 agent」的结论，后续被一连串论文推翻：*Should we be going MAD?*（ICML 2024）发现辩论不可靠地优于 self-consistency；*Stop Overvaluing Multi-Agent Debate*（2025，9 benchmark × 4 模型）发现 MAD 常不及简单 CoT 却更费算力；*Debate or Vote*（NeurIPS 2025 Spotlight）指出<strong>辩论本身并不改变期望正确性，多数 MAD 的增益其实是普通投票</strong>。</p>
+    <p>替代路线是 <strong>More Agents Is All You Need</strong>（arXiv 2402.05120，腾讯）：单纯「采样 + 投票」就够，不需要辩论或消息传递，约 15 个 Llama2-13B 在 GSM8K 上追平单个 Llama2-70B。<strong>推论：任何 swarm 设计都必须先在等 token 预算下打败「采样 + 投票」这个基线，否则不值得。</strong></p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">10</span><h2 class="sec">国内版图：云厂商把智能路由做成了产品</h2></div>
+  <p class="sec-lede">这一层是 2026 年国内最有实质进展的方向——但设计思路与 Cursor 有明显不同。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>产品</th><th>形态</th><th>路由能力</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>阿里云 AI 网关</strong><br><span class="mono" style="color:var(--muted)">higress.ai</span></td>
+          <td>云上企业版（专享实例），开源版不含</td>
+          <td><span class="mono">auto/balanced</span> <span class="mono">auto/cheap</span> <span class="mono">auto/fast</span> <span class="mono">auto/quality</span></td>
+          <td>2026-08 上线。显式 opt-in，裸 <code>auto</code> 不被猜成默认策略</td>
+        </tr>
+        <tr>
+          <td><strong>火山方舟</strong></td>
+          <td>云托管</td>
+          <td>智能模型路由，按接入点配置</td>
+          <td>带路由监控；字节生态（豆包 / Seed）打通</td>
+        </tr>
+        <tr>
+          <td><strong>腾讯云</strong></td>
+          <td>云托管</td>
+          <td>CMR 模型路由</td>
+          <td>TokenHub 同时兼容 OpenAI Chat/Responses 与 Anthropic Messages 协议</td>
+        </tr>
+        <tr>
+          <td><strong>百度智能云</strong></td>
+          <td>云托管 + 网关</td>
+          <td>AI 原生网关统一代理 OpenAI / 千帆 / 自建模型</td>
+          <td>云原生统一网关路径</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="flow">
+    <h4 style="margin:0 0 12px;font-size:14px;display:flex;align-items:center;gap:7px">
+      <svg viewBox="0 0 24 24" width="15" height="15" style="color:var(--primary)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      阿里云智能路由的决策链（值得抄的部分）
+    </h4>
+    <div class="flow-step"><div class="flow-dot">1</div><div class="flow-body"><b>识别请求类型</b><span>独立请求 / 普通用户消息 / 工具与模型状态续接</span></div></div>
+    <div class="flow-step"><div class="flow-dot">2</div><div class="flow-body"><b>硬条件排除</b><span>按协议、模态、工具能力、上下文容量、授权、可用状态，先排除确定不合格的候选</span></div></div>
+    <div class="flow-step"><div class="flow-dot">3</div><div class="flow-body"><b>理解任务关系与难度</b><span>结合 ModelCard 元数据与平台模型能力参考，形成「足以完成任务」的候选集合</span></div></div>
+    <div class="flow-step"><div class="flow-dot">4</div><div class="flow-body"><b>应用 Profile 并输出唯一决策</b><span>交给一个实际执行模型。<strong>一次请求只做一次决策</strong></span></div></div>
+    <div class="lm-arrow" style="margin-top:10px;padding-top:12px">
+      <b>四条边界，比算法更值得学：</b>① 只接管显式 <code>auto/&lt;profile&gt;</code> 请求，写了具体模型名就完全旁路；
+      ② 一次决策只产生一个主执行模型，<strong>不自动生成重试或 fallback 链</strong>（那是独立能力）；
+      ③ 样本不足时不会因为偶发请求就把某模型判成「最快/最差」；
+      ④ 同一 Agent 工具链的强续接不会仅因瞬时软信号就换模型；上下文压缩或因果信息丢失时，能力<strong>保守退化</strong>，而不是跨会话猜测。
+    </div>
+  </div>
+  <p class="tbl-note">另有行业背景：中国信通院 2026 年将 AI 网关纳入可信云评估体系，设七大能力板块、二十四个子能力；国内 LLM 网关细分市场年复合增速约 40%（恒州诚思《LLM AI 网关市场研究报告》，二手引用，未经一手核实）。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">11</span><h2 class="sec">选型：先问三个问题，再选产品</h2></div>
+  <p class="sec-lede">把上面的证据翻译成决策路径。</p>
+
+  <div class="tree">
+    <ul>
+      <li>
+        <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>你的问题是「同一批模型，找多个供应商」吗？</div>
+        <div class="a"><b>是 → 接入层。</b>要数据不出网 / 要自持密钥 → LiteLLM 或 Bifrost（Apache-2.0，Go / Rust core）；要零运维、要统一账单 → OpenRouter（已被 Stripe 收购，走支付侧统一更顺）；已在用 Kong / Cloudflare / Vercel → 用平台自带网关，迁移成本最低。</div>
+        <ul>
+          <li><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>要不要顺带做「护栏 / 审计 / MCP 治理」？</div>
+          <div class="a">要 → 优先选带控制面的：Portkey（已并入 PANW Prisma AIRS）、阿里云 AI 网关（专享实例）、百度 AI 原生网关。网关同时管模型调用和 agent 工具调用，是 2026 年的确定需求。</div></li>
+        </ul>
+      </li>
+      <li>
+        <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>你的问题是「不同请求用不同模型」吗？</div>
+        <div class="a">先别找产品，先回答三个前置问题——<b>缺任何一个，节省率都不可信</b>：</div>
+        <ul>
+          <li><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>有 ≥ 数百条标注过的真实生产请求吗？</div>
+          <div class="a"><b>没有 → 不要上动态路由。</b>先用显式规则路由（意图 / 长度 / 预算 / 租户）+ 缓存 + 显式 fallback。Manifest 的教训是：连提示词里的复杂度都推断不出来时，分类器只是在猜。</div></li>
+          <li><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>有线上反馈信号吗（用户满意度 / 任务完成率 / 代码留存率）？</div>
+          <div class="a"><b>没有 → 只能盲猜。</b>Cursor 用的是 AFC 与 keep rate，训练了九个月。没有 reward 信号，分类器学到的只是历史分布，不是任务难度。</div></li>
+          <li><div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>切换模型导致的 prompt cache 失效成本算进去了吗？</div>
+          <div class="a"><b>没算 → 数字是虚的。</b>缓存读取便宜 75%–90%，切模型会击穿缓存。Cursor 把这笔成本计入了训练与节省口径，所以它的数字比多数同行可信。</div></li>
+        </ul>
+        <div class="a" style="margin-top:8px"><b>三个都过了 →</b>优先选可编程的决策层而非黑盒：vLLM Semantic Router（Apache-2.0，可自持模型能力台账与决策逻辑）、阿里云 AI 网关智能路由（云上，四种 Profile）；Cursor Router 可作为<strong>交互设计参考</strong>（三档模式 + 成本/质量帕累托前沿 + 可开关的模型黑名单）。</div>
+      </li>
+      <li>
+        <div class="q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>你的问题是「不同任务用不同 agent 工具」吗？</div>
+        <div class="a"><b>→ 编排层。</b>Orca（worktree 隔离 + 并行对比，MIT）、T3 Code（控制面 + thread 内切模型，MIT）、Multica（任务板 + 工作流交接 + 多消息渠道，注意 source-available 协议）。这一层不需要预测模型难度——由人判断，是当前最稳的做法。</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">12</span><h2 class="sec">落地顺序：五步，不要跳</h2></div>
+  <p class="sec-lede">按这个顺序做，每一步都有独立可交付的价值，也不会因为后续决策失误而返工。</p>
+
+  <ol class="steps">
+    <li>
+      <b>第一步：建「模型能力台账」，而不是先建路由器</b>
+      <span>把在用的每个模型的输入/输出单价、缓存读写价、上下文上限、模态、工具调用能力、已知失效场景结构化。这是后面所有决策的底座——vLLM SR 的 ModelCard、阿里云的候选集排除，都是同一件事。没有台账，路由就是拍脑袋。</span>
+    </li>
+    <li>
+      <b>第二步：先做缓存与显式 fallback，再谈路由</b>
+      <span>缓存读取便宜 75%–90%，且这是无争议的收益。fallback 解决可用性，不需要预测任何东西。Manifest 的顺序判断是对的：<strong>先缓存、再 fallback、最后才考虑动态路由</strong>。同时把成本归因做到「团队 / 场景 / 模型」三级，否则后面无法验证路由是否真的省钱。</span>
+    </li>
+    <li>
+      <b>第三步：上显式规则路由 + 粘性</b>
+      <span>把「这个场景该用什么模型」写成可读的显式规则，而不是黑盒。会话内保持粘性，避免上下文在模型间来回搬。规则要版本化、可回滚、可解释——每条路由决策都要能回答「为什么是这个模型」。<strong>这一步可以零成本起步：Claude Code 已经内置了同类机制</strong>——<code>opusplan</code> 别名在 plan 模式用 Opus、执行阶段自动切 Sonnet；subagent 定义里的 <code>model:</code> 字段可为每个角色单独钉死模型；<code>CLAUDE_CODE_SUBAGENT_MODEL</code> 可全局锁定子代理模型。这就是决策依据「②任务类型规则 + ⑥角色绑定」的现成实现，抄思路即可。</span>
+    </li>
+    <li>
+      <b>第四步：建评测闭环（这是动态路由的唯一门票）</b>
+      <span>留出 100–500 条标注的生产请求，每次路由变更后重跑，对比全量用最强模型的基线。定义两个指标：<strong>任务成功率</strong>（对应 Cursor 的 AFC）和<strong>成本/质量帕累托曲线</strong>。同时把缓存命中率作为独立监控项——切模型导致的缓存击穿会吃掉路由收益。<strong>并且一定要加三条对照基线：Always-Cheap / Always-Mid / Always-Strong</strong>——这是独立评测论文的一致要求：如果你的路由策略效果和一个「永远用中间档」的静态策略打平，那它没有产生任何任务级价值，只是在用复杂包装表达常量分配。</span>
+    </li>
+    <li>
+      <b>第五步：此时再考虑动态分类器，且必须显式 opt-in</b>
+      <span>请求里写明 <code>auto/&lt;profile&gt;</code> 才走路由，写了具体模型名就完全旁路（阿里云的做法）。<strong>一次请求只做一次决策</strong>，不在 agent 工具链续接时重新判断。给「便宜模型不够用」的请求一条显式升级路径，而不是让分类器承担所有判断。灰度按比例、按租户，回滚阈值提前定好。<strong>另外：安全判定（越狱 / PII / 注入检测）必须与难度分级走不同的模型和不同的训练数据</strong>——已有论文证明，把两者合并进同一个 classifier 会导致越狱请求被路由到更弱的模型，反向抬高安全风险。</span>
+    </li>
+  </ol>
+
+  <div class="evidence" style="margin-top:8px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      给内部 Agent 平台的一条判断
+    </h4>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>能力</th><th>判断</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td><strong>模型能力台账</strong>（ModelCard 式）</td><td><span class="chip c-ok">必须自建</span></td><td>这是你们自己的业务知识，外部厂商不可能替你们做对；也是后续一切路由决策的底座</td></tr>
+        <tr><td><strong>评测闭环（成本/质量可归因）</strong></td><td><span class="chip c-ok">必须自建</span></td><td>Cursor 用了 60 万+ 自有请求才拿到它的数字；通用分类器只能学通用偏好，学不到你们的任务分布</td></tr>
+        <tr><td><strong>路由规则（按角色 / 按任务类型）</strong></td><td><span class="chip c-ok">自建</span></td><td>决策依据天然要求规则外生于模型、绑定在平台自己的角色定义上；采购路由器等于把角色语义外包</td></tr>
+        <tr><td><strong>worktree / 沙箱隔离</strong></td><td><span class="chip c-ok">自建（成本最低）</span></td><td>Orca、T3 Code、Conductor 三个独立产品都把它当核心；内部平台直接用 <code>git worktree</code> 即可</td></tr>
+        <tr><td><strong>技能 / Skill 复用层、任务队列</strong></td><td><span class="chip c-ok">自建</span></td><td>Multica、Claude Code、Orca 三家独立印证这是通用件；Orca 与 T3 Code 是 MIT，可直接借鉴</td></tr>
+        <tr><td><strong>网关（护栏 / 审计 / MCP 治理）</strong></td><td><span class="chip c-vendor">买或用现成</span></td><td>这块生态已经很卷，自研性价比低；但必须按第 12 节的供应链要求做供应商准入</td></tr>
+        <tr><td><strong>可观测性</strong></td><td><span class="chip c-vendor">买或用现成</span></td><td>Helicone 让出位置后，市场分成「网关自带观测」「Eval 平台自带网关」「纯观测」三条路，没有一家同时具备强观测 + 独立网关的组合</td></tr>
+        <tr><td><strong>并行 worktree 管理的桌面 IDE</strong></td><td><span class="chip c-one">别自建</span></td><td>这是 IDE 工程（终端渲染、Chromium 嵌入、diff 视图），与平台目标无关；Orca / T3 Code 已 MIT 免费</td></tr>
+        <tr><td><strong>请求级自动路由分类器</strong></td><td><span class="chip c-one">现阶段别自建</span></td><td>Manifest 7000 用户 4 个月实测判负；独立评测显示 4 个 router 里 3 个实质是固定 tier；Cursor / Ramp 的数字全是厂商自报且未经独立审计。先做角色绑定与任务类型规则，积累自有流量后再评估</td></tr>
+        <tr><td><strong>多厂商模型接入（跨信任边界）</strong></td><td><span class="chip c-vendor">走内部网关</span></td><td>路由到外部厂商意味着 prompt 与代码出域；Ramp Router 默认保留输入输出与 tool calls 一年，这种做法在企业内部不可接受</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="evidence neg" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4M12 17h.01"/></svg>
+      一条不能照抄的做法
+    </h4>
+    <p>Multica 为支持无人值守运行，给 Claude Code 传 <code>--permission-mode bypassPermissions</code>、给 Codex 传 <code>danger-full-access</code>——<strong>agent 完全以 daemon 用户的操作系统权限运行，没有沙箱</strong>。这是「多 agent 编排」最容易出事的默认值。</p>
+    <p>内部的 Agent 平台绝不能照抄这一条：<strong>编排层的便利性不能以牺牲隔离为代价</strong>。worktree 隔离、容器沙箱、最小权限的工具凭据，这三样要默认开启，不能做成开关。</p>
+    <cite>来源：Multica Explained（代码审计）| HoangYell | hoangyell.com/multica-explained | 2026-11 · 单一来源，建议自行复核</cite>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">13</span><h2 class="sec">供应链：网关是 tier-zero 基础设施</h2></div>
+  <p class="sec-lede">这条不是「模型路由」的题外话——恰恰因为网关持有全部模型供应商密钥，它是整个 AI 栈里攻击收益最高的一环。LiteLLM 一年之内被投毒两次，两次性质完全不同。</p>
+
+  <div class="grid2">
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        事件 A · 2026-03-24 · 供应链攻击
+      </h4>
+      <p><strong>入侵路径：</strong>攻击者没有攻破 LiteLLM 代码仓库。项目 CI 里<strong>未固定版本的 Trivy 扫描器</strong>被投毒，读走了 CI 环境变量里的静态 <code>PYPI_PUBLISH</code> token，直接向 PyPI 推包，绕过正常发布流程。</p>
+      <p><strong>payload：</strong><code>1.82.7</code> 藏凭证窃取器，import 即执行；<code>1.82.8</code> 追加 <code>.pth</code> 文件，<strong>Python 解释器每次启动都执行，无需 import</strong>。收集环境变量、SSH 私钥、云凭据、K8s secret、LLM API key，RSA 加密后外传至仿冒域名 <code>models.litellm.cloud</code>。</p>
+      <p><strong>攻击方：</strong>TeamPCP（Google Threat Intelligence 编号 UNC6780 / SANDCLOCK），同期还攻击了 Trivy 本身、Checkmarx KICS、Telnyx SDK。FBI 于 2026-07-02 发布 FLASH 警告。</p>
+    </div>
+    <div class="evidence neg">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/></svg>
+        事件 B · 2026-10-21 · 基础设施入侵
+      </h4>
+      <p><strong>根因在 4 个月前：</strong>2026-05-27，公共仓库 <code>lite-harness</code> 的一次提交里意外带上了内部 Agent Platform 的管理密钥。虽然 3 小时后就删了文件，但<strong>原始提交一直留在公开历史里直到 10 月 22 日</strong>，而且该密钥<strong>四个多月从未被吊销</strong>。</p>
+      <p><strong>入侵路径：</strong>攻击者用该密钥控制平台，提取到 GitHub 组织 owner 的 CLI OAuth token（未做仓库与能力范围限制），随后<strong>直接改写 release workflow</strong>，从仿冒 fork 构建产物。<strong>没有任何依赖被投毒——攻击者从未进入 CI。</strong></p>
+      <p><strong>关键教训：</strong>3 月之后的加固没有防住 10 月，因为<strong>攻击面完全不同</strong>。投毒产物 <code>cook.pth</code> / <code>cook.py</code> / <code>sitecustomize.py</code> 随 7 个 wheel 一起分发，容器 tag <code>latest</code>、<code>main-latest</code>、<code>main-stable</code> 同步污染。</p>
+    </div>
+  </div>
+
+  <div class="evidence" style="margin-top:14px">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+      签名陷阱：最容易踩的一个坑
+    </h4>
+    <p>10 月被污染的镜像<strong>携带旧 cosign 密钥的有效签名</strong>。这意味着：<strong>签名只能证明「哪个流水线构建的」，不能证明「源码是干净的」</strong>。如果你们的供应链准入只校验签名，这道防线在 2026 年 10 月是被实际穿过的。</p>
+    <p>LiteLLM 官方此后的整改方向值得照抄：10-23 发布完整攻击链报告并更换签名密钥 → 10-27 引入 Private Registry（严重漏洞先私下分发）→ 10-30 列出 25 项整改（Trusted Publishing、keyless 签名、外部发布校验器、异常检测）→ 11-15 起启用 <strong>keyless cosign 签名</strong>（短时证书绑定 workflow 身份 + Rekor 透明日志）。</p>
+  </div>
+
+  <div class="tbl-wrap" style="margin-top:14px">
+    <table>
+      <thead><tr><th>给使用者的六条硬规则</th><th>依据</th></tr></thead>
+      <tbody>
+        <tr><td><strong>精确 pin 版本 + pin 镜像 digest</strong>，不要用 <code>:latest</code> / <code>:main-latest</code></td><td>两次事件污染的都是浮动 tag</td></tr>
+        <tr><td><strong>走内部私有镜像仓库</strong>，从源头阻断公共 registry 投毒</td><td>LiteLLM 官方 + 多方安全通告</td></tr>
+        <tr><td><strong>发现任何 <code>1.107.0</code> 暴露 → 立即轮换所有可达凭证</strong>（云、CI/CD、K8s、LLM provider key）</td><td>卸载包不等于止血；事后分析显示 153 GB 窃取材料、433,909 个文件、2,488 个企业域名</td></tr>
+        <tr><td><strong>不要只依赖签名校验</strong>，用 GitHub 之外的独立校验器比对 PyPI wheel 与 tag</td><td>见上文签名陷阱</td></tr>
+        <tr><td><strong>网关视为 tier-zero 基础设施</strong>：隔离网络、收紧 egress、provider key 放 vault、admin UI 加固、限制 prompt 日志</td><td>网关持有全部供应商密钥，一处失守即全线失守</td></tr>
+        <tr><td><strong>重新评估信任边界</strong>：任何从公共 registry 拉取的自托管网关都承担同类风险，不只是 LiteLLM</td><td>第二次事件的入侵路径与依赖无关，机制完全通用</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tbl-note">一句话：<strong>「把网关放在公司内网」不等于「网关是安全的」</strong>——10 月那次事件的攻击者拿到的正是内部密钥。对内部 Agent 平台而言，供应商准入标准里必须包含「锁定版本 + digest + 私有镜像 + 外部校验器」四条，而不只是「来源可信」。</p>
+</section>
+
+<section>
+  <div class="sec-head"><span class="num">14</span><h2 class="sec">来源与置信度</h2></div>
+  <p class="sec-lede">每条关键结论的来源与可信度。凡是厂商自报的数字都单独标出，不与第三方核实混用。</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>结论</th><th>来源</th><th>日期</th><th>置信度</th></tr></thead>
+      <tbody>
+        <tr><td>Stripe 同意收购 OpenRouter</td><td>Stripe 官方新闻稿</td><td class="num">2026-08-19</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>成交价约 75 亿美元</td><td>媒体报道（TechCrunch 引 NYT），双方未披露</td><td class="num">2026-08-19</td><td><span class="chip c-one">单一来源</span></td></tr>
+        <tr><td>OpenRouter $113M Series B，估值 $13 亿，25 万亿 tokens/周</td><td>BusinessWire + TechCrunch + 官方公告</td><td class="num">2026-05-26</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>MANIFEST 上线→废弃→关停，及四条论证原文</td><td>Manifest 官方博客（逐段核对原文）</td><td class="num">2026-07-31</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Palo Alto Networks 收购 Portkey（05-07 宣布 / 05-29 完成）</td><td>PANW 官方新闻稿 + 官方博客</td><td class="num">2026-05</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>LiteLLM 供应链攻击两次（1.82.7/1.82.8；1.107.0）</td><td>LiteLLM 官方安全公告 + GitHub Advisory + Snyk + Unit 42</td><td class="num">2026-03 / 2026-10</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>LiteLLM 累计 20 个安全公告、5 个 critical、2 个 CVE 进 CISA KEV</td><td>NVD / CISA KEV，经第三方汇总</td><td class="num">2026-11-23</td><td><span class="chip c-one">单一来源</span></td></tr>
+        <tr><td>Cursor Router：60 万+ 请求训练、三档模式、每 commit 成本</td><td>Cursor 官方博客 + changelog</td><td class="num">2026-07-22</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>Cursor 节省 60%（A/B）/ 30–50%（早期企业）</td><td>同上，两个口径不同</td><td class="num">2026-07-22</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>Anthropic 多 agent：+90.2%、4×、15×、80% 方差、编码场景限制</td><td>Anthropic 官方工程博客（原文核对）</td><td class="num">—</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>RouteLLM 冻结于 2024-08-10，5,739 stars</td><td>GitHub REST API 实测</td><td class="num">2026-11-27</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>vLLM Semantic Router 已进 vllm-project，Go 重写，Decision / Vela 模型</td><td>GitHub REST API + vllm-sr.ai 官网</td><td class="num">2026-11-27</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Orca 138,813 / T3 Code 79,930 / Multica 58,077 stars 与协议</td><td>GitHub REST API 实测</td><td class="num">2026-11-27</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Not Diamond 转向 coding agent；OpenRouter 用其驱动智能路由</td><td>Not Diamond 官网 + Alex Atallah 公开证言</td><td class="num">2026-11</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Rootly 场景准确率 +39%</td><td>Not Diamond 官网客户案例</td><td class="num">2026-11</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>阿里云 AI 网关智能路由四 Profile 与决策链</td><td>Higress 官方博客 + 博客园官方技术文</td><td class="num">2026-08</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>多 agent 相对增益均值 −0.3%、单 agent &gt;45% 别上多 agent、错误放大 17.2×、异构混合模型可提效</td><td>Kim et al., arXiv 2512.08296v3（Google Research / DeepMind / MIT）</td><td class="num">2026-04-08</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>4 个被测 router 中 3 个输出恒定档位；Always-Mid 与最佳打平；vLLM SR 无任务级优势</td><td>Task- &amp; Session-Level Model Routing, arXiv 2608.14641</td><td class="num">2026-07-28</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>27 个 router 中无一在所有指标第一；MIRT-BERT 达 oracle 77% 准确率却花 5× 成本；全体「对冲贵模型」</td><td>RouterArena, arXiv 2510.00202（ICLR 2026）</td><td class="num">2026</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>RouteLLM 相对最佳单模型仅 +11.4% 成本节省；GraphRouter 反而更贵；OpenRouter −24.7% 准确率增益</td><td>LLMRouterBench, arXiv 2601.07206</td><td class="num">2026-01</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>routing collapse：预算放宽时 router 系统性选最强最贵模型；EquiRouter 再降约 17%</td><td>When LLM Routers Overpay, arXiv 2602.03478（v1→v2 改名）</td><td class="num">2026-02-03 / 11-05</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>BERT router 把 coding / math 全发最强模型；把 jailbreak 请求路由到更弱模型</td><td>How Robust Are Router-LLMs?, arXiv 2504.07113</td><td class="num">2025-03-20</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Arena 数据偏斜：Google 19.2% + OpenAI 20.4%，83 个开源模型合计 29.7%；243 个模型中 205 个被无通知移除</td><td>The Leaderboard Illusion, arXiv 2504.20879（NeurIPS 2025 D&amp;B）</td><td class="num">2025-04-29</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Martian 首页已无路由产品入口，转型可解释性研究实验室</td><td>withmartian.com 首页抓取</td><td class="num">2026-11-27</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Not Diamond 计费 $0.05 / 百万 tokens routed；定位为「不是网关」的决策层</td><td>Not Diamond 官网定价页 + 首页</td><td class="num">2026-11-27</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>AWS Bedrock Intelligent Prompt Routing 成本降 ≤30%，仅支持同族双模型</td><td>AWS 官方产品页</td><td class="num">2026-11-27</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>Tokenless 数字（PRO 72% @ $0.32/task、34% 混合节省）</td><td>公司落地页与 Launch HN</td><td class="num">2026-07-29</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>Unify 路由已退场，转向 agent 持续学习</td><td>仅竞品与仓库状态佐证</td><td class="num">2026</td><td><span class="chip c-one">单一来源</span></td></tr>
+        <tr><td>LLMRouterBench 独立复核：部分商业路由器不优于恒定用最佳模型，现实收益约 25%</td><td>LLMRouterBench 经二手整理</td><td class="num">2026-01</td><td><span class="chip c-one">单一来源</span></td></tr>
+        <tr><td>LiteLLM 10 月事件根因（lite-harness 密钥误提交 → org owner token → 改写 release workflow）</td><td>LiteLLM 官方《The attack chain behind the v1.107.0 release》</td><td class="num">2026-10-23</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Helicone 归属已变为 Experiential Labs</td><td>Helicone 官网横幅（本次访问核实）</td><td class="num">2026-11-27</td><td><span class="chip c-ok">已确认</span></td></tr>
+        <tr><td>Helicone 从 Mintlify 转到 Experiential Labs 的时间与方式</td><td>官方仅写「Details to come soon」</td><td class="num">—</td><td><span class="chip c-gap">信息缺失</span></td></tr>
+        <tr><td>OpenRouter 与 Stripe 交易 2026-10-11 交割完成</td><td>多方媒体转述</td><td class="num">2026-10-11</td><td><span class="chip c-one">单一来源</span></td></tr>
+        <tr><td>OpenRouter 成交价 70–80 亿美元区间</td><td>NYT 75 亿 / Axios 逾 80 亿 / The Information 70–75 亿，Stripe 官方未披露</td><td class="num">2026-08-19</td><td><span class="chip c-one">口径冲突</span></td></tr>
+        <tr><td>OpenRouter Auto Exacto 的工具调用错误率改善（GLM-5 −88% 等）</td><td>OpenRouter 官方博客</td><td class="num">2026-03</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>Ramp Router 默认保留输入输出与 tool calls 一年</td><td>Ramp 官网产品说明</td><td class="num">2026-08-19</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+        <tr><td>Anthropic +90.2% 所用的评测集</td><td>官方明确为 internal research eval</td><td class="num">—</td><td><span class="chip c-gap">不可复现</span></td></tr>
+        <tr><td>国内网关市场 120 亿元 / CAGR 40%；信通院七大板块二十四个子能力</td><td>第三方研究，经二手转述</td><td class="num">2026</td><td><span class="chip c-one">单一来源</span></td></tr>
+        <tr><td>Martian 现状与公司经营状况</td><td>仅见官网与二手报道</td><td class="num">—</td><td><span class="chip c-gap">信息缺失</span></td></tr>
+        <tr><td>各网关延迟基准（Bifrost 11µs、LiteLLM 8ms P95 等）</td><td>均为厂商自测，且条件不同，不可横向比较</td><td class="num">2026</td><td><span class="chip c-vendor">厂商自报</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="srcs">
+    <h4 style="margin:14px 0 0;font-size:14px">主要一手来源</h4>
+    <ol>
+      <li><b>Stripe Newsroom</b> — Stripe 同意收购 OpenRouter（中文版新闻稿）· stripe.com/newsroom/news/stripe-agrees-to-acquire-openrouter · 2026-08-19</li>
+      <li><b>Manifest Blog</b> — Everyone is building LLM routers, we deprecated ours · Bruno Perez · manifest.build/blog/why-we-deprecated-our-llm-router/ · 2026-07-31</li>
+      <li><b>Anthropic Engineering / Research</b> — How we built our multi-agent research system · anthropic.com/research/multi-agent-research-system</li>
+      <li><b>Cursor Blog</b> — Introducing Cursor Router · cursor.com/blog/router · 2026-07-22</li>
+      <li><b>Palo Alto Networks Press</b> — Palo Alto Networks Completes Acquisition of Portkey · 2026-05-29（宣布稿 2026-05-07）</li>
+      <li><b>LiteLLM Blog</b> — Security Update: Suspected Supply Chain Incident · litellm.vercel.app/blog/security-update-march-2026 · 2026-03 起滚动更新</li>
+      <li><b>GitHub REST API</b> — lm-sys/RouteLLM、vllm-project/semantic-router、BerriAI/litellm、maximhq/bifrost、stablyai/orca、pingdotgg/t3code、multica-ai/multica · 实测于 2026-11-27</li>
+      <li><b>Not Diamond 官网</b> — notdiamond.ai · 访问于 2026-11-27</li>
+      <li><b>vLLM Semantic Router 官网</b> — vllm-sr.ai · 访问于 2026-11-27</li>
+      <li><b>Higress 官方博客</b> — 模型这么多，请求该交给谁？阿里云 AI 网关智能路由正式上线 · higress.ai/blog · 2026-08</li>
+      <li><b>RouteLLM README / arXiv 2406.18665</b> — 85% 成本降低、95% GPT-4 质量的口径来源</li>
+      <li><b>BusinessWire / TechCrunch</b> — OpenRouter $113M Series B、估值 13 亿美元</li>
+      <li><b>arXiv 2608.14641</b> — Task- and Session-Level Model Routing（290 冻结任务 / 2,610 结果矩阵）· 2026-07-28</li>
+      <li><b>arXiv 2510.00202</b> — RouterArena（ICLR 2026，8,400 query / 27 router）</li>
+      <li><b>arXiv 2601.07206</b> — LLMRouterBench（21 数据集 / 33 模型 / 40 万+ 实例）· 2026-01</li>
+      <li><b>arXiv 2602.03478</b> — When Routing Collapses → When LLM Routers Overpay · v1 2026-02-03 / v2 2026-11-05</li>
+      <li><b>arXiv 2504.07113</b> — How Robust Are Router-LLMs?（DSC benchmark）· 2025-03-20</li>
+      <li><b>arXiv 2504.20879</b> — The Leaderboard Illusion（NeurIPS 2025 Datasets &amp; Benchmarks）· 2025-04-29</li>
+      <li><b>arXiv 2512.08296v3</b> — Towards a Science of Scaling Agent Systems（Kim et al.）· 2026-04-08</li>
+      <li><b>Claude Code 文档</b> — Model configuration（<code>opusplan</code>、subagent <code>model:</code>）· code.claude.com/docs/en/model-config</li>
+      <li><b>OpenRouter 官方博客</b> — How OpenRouter Model Routing Works（auto / :nitro / :floor 的区分）</li>
+      <li><b>Martian 官网</b> — withmartian.com 首页（可解释性研究实验室宣言，路由入口已撤）</li>
+      <li><b>AWS 官方产品页</b> — Amazon Bedrock Intelligent Prompt Routing</li>
+      <li><b>Not Diamond 官网</b> — 定价页与首页（含 OpenRouter CEO 公开证言）</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  本页由 MCode 生成，调研核验于 2026-11-27。GitHub star 数、仓库状态与产品价格均以核验当日为准，此后可能变化。<br>
+  报告中的厂商性能数字（Cursor 节省率、Bifrost / LiteLLM 延迟基准等）均为厂商自报口径，测量条件互不相同，横向比较无效——结论中已逐条标注。
+</footer>
+
+</div>
+</body>
+</html>

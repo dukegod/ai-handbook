@@ -475,10 +475,11 @@ export default withMermaid(defineConfig({
         },
         {
           text: '行业观察',
-          collapsed: true,
+          collapsed: false,
           items: [
             { text: '行业趋势', link: '/ai-trends/industry/trends' },
             { text: '投融资动态', link: '/ai-trends/industry/funding' },
+            { text: '模型路由行业深度调研', link: '/ai-trends/industry/model-routing' },
             { text: 'A2A 协议行业深度调研', link: '/ai-trends/industry/a2a-protocol' },
           ],
         },
